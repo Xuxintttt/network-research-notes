@@ -1,0 +1,375 @@
+{
+  "arms": {
+    "v4.7.3": [
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "upstream_servfail",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 1,
+        "case": "normal",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "lost_permit",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "bad_certificate",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_2s",
+        "elapsed_ms": 6321,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 2679
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 2,
+        "case": "both_time_out",
+        "elapsed_ms": 7000,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 2679
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 2,
+        "case": "second_try_3s",
+        "elapsed_ms": 7000,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 2679
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "upstream_servfail",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "lost_permit",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "bad_certificate",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 1,
+        "case": "normal",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_2s",
+        "elapsed_ms": 6321,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 2678
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 2,
+        "case": "both_time_out",
+        "elapsed_ms": 7000,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 2678
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 2,
+        "case": "second_try_3s",
+        "elapsed_ms": 7000,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 2679
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "upstream_servfail",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "bad_certificate",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 1,
+        "case": "normal",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "lost_permit",
+        "elapsed_ms": 0,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_2s",
+        "elapsed_ms": 6321,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 2679
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 2,
+        "case": "both_time_out",
+        "elapsed_ms": 7000,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 2679
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 2,
+        "case": "second_try_3s",
+        "elapsed_ms": 7001,
+        "limit_ms": 7000,
+        "second_attempt_remaining_ms": 2679
+      }
+    ],
+    "v4.7.3-inner-9s-only": [
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_3s",
+        "elapsed_ms": 7321,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_3s",
+        "elapsed_ms": 7321,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_3s",
+        "elapsed_ms": 7321,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      }
+    ],
+    "v4.7.4": [
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "lost_permit",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "upstream_servfail",
+        "elapsed_ms": 1,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 1,
+        "case": "normal",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "bad_certificate",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_2s",
+        "elapsed_ms": 6322,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_3s",
+        "elapsed_ms": 7321,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 2,
+        "case": "both_time_out",
+        "elapsed_ms": 8522,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "upstream_servfail",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "bad_certificate",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "lost_permit",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 1,
+        "case": "normal",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_2s",
+        "elapsed_ms": 6322,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_3s",
+        "elapsed_ms": 7321,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 2,
+        "case": "both_time_out",
+        "elapsed_ms": 8521,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "lost_permit",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "upstream_servfail",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 1,
+        "case": "normal",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 1,
+        "case": "bad_certificate",
+        "elapsed_ms": 0,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 0
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_2s",
+        "elapsed_ms": 6321,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      },
+      {
+        "answer": "NOERROR",
+        "calls": 2,
+        "case": "second_try_3s",
+        "elapsed_ms": 7321,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      },
+      {
+        "answer": "SERVFAIL",
+        "calls": 2,
+        "case": "both_time_out",
+        "elapsed_ms": 8521,
+        "limit_ms": 9000,
+        "second_attempt_remaining_ms": 4200
+      }
+    ]
+  },
+  "go": "go version go1.27.5 windows/amd64",
+  "historical_short_retry_passes": 3,
+  "iterations_per_case": 3,
+  "network": "mock transport + simulated dig",
+  "ordinary_budget_tests_passed": 3
+}

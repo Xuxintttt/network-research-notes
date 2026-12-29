@@ -1,0 +1,175 @@
+[
+  {
+    "version": "3.0.0",
+    "line_start": 297,
+    "line_end": 371,
+    "body": "3.0.0",
+    "run_sha256": "35dfe0709a19fd84aad7bc7d170ab7348949360d4143ced4fdd68dbce9413117",
+    "evidence": "source-zip",
+    "source_zip_sha256": "802724f648ccb63b85547f0d235fe62099779821bd2b0550c27143a8008d0374"
+  },
+  {
+    "version": "3.0.1",
+    "line_start": 297,
+    "line_end": 377,
+    "body": "3.0.1",
+    "run_sha256": "65524748b9591fff33bd0f49bef8d4f9555e36d0622cea0dc2ad90c3f2e64b56",
+    "evidence": "source-zip",
+    "source_zip_sha256": "9d5c85e426086a8b0cde9326ba031b84911e9e8a7b071220c407fe364cc26110"
+  },
+  {
+    "version": "3.0.2",
+    "line_start": 297,
+    "line_end": 377,
+    "body": "3.0.1",
+    "run_sha256": "65524748b9591fff33bd0f49bef8d4f9555e36d0622cea0dc2ad90c3f2e64b56",
+    "evidence": "source-zip",
+    "source_zip_sha256": "5d5d552ee5281c7a903ad50a2dce53e72b96ec054f1787aa7f92a84f8d6f886e"
+  },
+  {
+    "version": "3.7.1",
+    "line_start": 397,
+    "line_end": 515,
+    "body": "3.7.1",
+    "run_sha256": "ca65c5a990b52f590bd160ebf431772f4179bcb0e7f3cb529aa3ee4067221da9",
+    "evidence": "source-zip",
+    "source_zip_sha256": "feb777eb82b854dd107061667a358f11e7601d67800676b0b5f74f14a7fc89fd"
+  },
+  {
+    "version": "3.8.0",
+    "line_start": 397,
+    "line_end": 515,
+    "body": "3.7.1",
+    "run_sha256": "ca65c5a990b52f590bd160ebf431772f4179bcb0e7f3cb529aa3ee4067221da9",
+    "evidence": "source-zip",
+    "source_zip_sha256": "5eeeba06ddad08e1c90130799755a07881580b47a610ae6b6e27a890c696f9dc"
+  },
+  {
+    "version": "3.8.1",
+    "line_start": 397,
+    "line_end": 515,
+    "body": "3.7.1",
+    "run_sha256": "ca65c5a990b52f590bd160ebf431772f4179bcb0e7f3cb529aa3ee4067221da9",
+    "evidence": "source-zip",
+    "source_zip_sha256": "e2c3f33bbc3baba0f1639fcb428253b036c140848590f8224462c082d76d8357"
+  },
+  {
+    "version": "3.9.2",
+    "line_start": 397,
+    "line_end": 515,
+    "body": "3.7.1",
+    "run_sha256": "ca65c5a990b52f590bd160ebf431772f4179bcb0e7f3cb529aa3ee4067221da9",
+    "evidence": "local-tree"
+  },
+  {
+    "version": "4.0.0",
+    "line_start": 372,
+    "line_end": 490,
+    "body": "3.7.1",
+    "run_sha256": "ca65c5a990b52f590bd160ebf431772f4179bcb0e7f3cb529aa3ee4067221da9",
+    "evidence": "source-zip",
+    "source_zip_sha256": "c33f58c077e7a89820fdcfaa3cbe63379f30205b748c3c25e3d9cb8cf1b62d88"
+  },
+  {
+    "version": "4.1.0",
+    "line_start": 387,
+    "line_end": 505,
+    "body": "3.7.1",
+    "run_sha256": "ca65c5a990b52f590bd160ebf431772f4179bcb0e7f3cb529aa3ee4067221da9",
+    "evidence": "source-zip",
+    "source_zip_sha256": "696ef3bdc36e2f8a9d8341c2cb38dc63db4b93149b9169dbf41b2594b4649a26"
+  },
+  {
+    "version": "4.2.0",
+    "line_start": 387,
+    "line_end": 505,
+    "body": "3.7.1",
+    "run_sha256": "ca65c5a990b52f590bd160ebf431772f4179bcb0e7f3cb529aa3ee4067221da9",
+    "evidence": "source-zip",
+    "source_zip_sha256": "9d5c167392a6936d4a4068c087949e82fbb98812b2bbdcac793737ea9ed412a0"
+  },
+  {
+    "version": "4.3.0",
+    "line_start": 387,
+    "line_end": 505,
+    "body": "3.7.1",
+    "run_sha256": "ca65c5a990b52f590bd160ebf431772f4179bcb0e7f3cb529aa3ee4067221da9",
+    "evidence": "source-zip",
+    "source_zip_sha256": "908a10d6547620bfdfce85a33a3d64bed841cbfc8bc6be026bb4367fbf082830"
+  },
+  {
+    "version": "4.4.0",
+    "line_start": 387,
+    "line_end": 505,
+    "body": "3.7.1",
+    "run_sha256": "ca65c5a990b52f590bd160ebf431772f4179bcb0e7f3cb529aa3ee4067221da9",
+    "evidence": "source-zip",
+    "source_zip_sha256": "58a7f53f4472e3bda71e4a901b020088ff17034c9277de11dc08ef659f21e862"
+  },
+  {
+    "version": "4.5.0",
+    "line_start": 401,
+    "line_end": 544,
+    "body": "4.5.0",
+    "run_sha256": "492f21de0eea57b2f9d92a749fc1aa237267529ee0dcdea0b0911c4cf553eea9",
+    "evidence": "source-zip",
+    "source_zip_sha256": "e4e0f684d2e8ea35fdcd1be839b7c6bac6675a867b0efcde8883a978499f053e"
+  },
+  {
+    "version": "4.6.0",
+    "line_start": 436,
+    "line_end": 608,
+    "body": "4.6.0",
+    "run_sha256": "91ef75dfd0d3ed259a27e223cb5bf2cb92ba44b043204fea06502b7f7515e88c",
+    "evidence": "source-zip",
+    "source_zip_sha256": "5fa140f972f6f3c874863583cd631ce37bb28940056a45395604f1c11a3c3fd4"
+  },
+  {
+    "version": "4.7.0",
+    "line_start": 436,
+    "line_end": 608,
+    "body": "4.6.0",
+    "run_sha256": "91ef75dfd0d3ed259a27e223cb5bf2cb92ba44b043204fea06502b7f7515e88c",
+    "evidence": "source-zip",
+    "source_zip_sha256": "46bd55b1fe121068f1c81c97414eb477ba72117dd53af5c7e8bda36d45d9aaae",
+    "public_source": "https://github.com/Xuxintttt/MiniGate-Solo/blob/fd0fc5d4a0ac2c738dbb141534bc3c330cd20beb/mac/solo.py#L436-L608"
+  },
+  {
+    "version": "4.7.1",
+    "line_start": 436,
+    "line_end": 608,
+    "body": "4.6.0",
+    "run_sha256": "91ef75dfd0d3ed259a27e223cb5bf2cb92ba44b043204fea06502b7f7515e88c",
+    "evidence": "source-zip",
+    "source_zip_sha256": "2c103b524f675aad7114f430eae7e375dbc2acde3b90e07456e91e1d7146771f"
+  },
+  {
+    "version": "4.7.2",
+    "line_start": 436,
+    "line_end": 608,
+    "body": "4.6.0",
+    "run_sha256": "91ef75dfd0d3ed259a27e223cb5bf2cb92ba44b043204fea06502b7f7515e88c",
+    "evidence": "local-tree",
+    "public_source": "https://github.com/Xuxintttt/MiniGate-Solo-Desktop/blob/5d1b0c26bac30c76441317ea66616b0725b0bf95/mac/solo.py#L436-L608"
+  },
+  {
+    "version": "4.7.3",
+    "line_start": 487,
+    "line_end": 676,
+    "body": "4.7.3",
+    "run_sha256": "504c10858e8c540592181991ad9e536b83c3b0bb52acdc4ec42aca475909fa18",
+    "evidence": "source-zip",
+    "source_zip_sha256": "572257114016e8656f99beeee01c176b885ae8fa119fd924d3a8ffe600ec7fa6",
+    "public_source": "https://github.com/Xuxintttt/MiniGate-Solo/blob/6c7e1bd42c0252df2f53fa3f65202c2633bb2818/mac/solo.py#L487-L676"
+  },
+  {
+    "version": "4.7.4",
+    "line_start": 508,
+    "line_end": 707,
+    "body": "4.7.4",
+    "run_sha256": "d5bbf2ae7dceaa66cdbe111309b20bd33c743135133a3b36597e8ffbe9631216",
+    "evidence": "source-zip",
+    "source_zip_sha256": "1c70119681100271dd4e397c8daad9615f6875a177a26c34c3d39886a1a8d622",
+    "public_source": "https://github.com/Xuxintttt/MiniGate-Solo/blob/3fe7bc1ea6ae50217a8342c297b821d56f67bbd0/mac/solo.py#L508-L707"
+  }
+]

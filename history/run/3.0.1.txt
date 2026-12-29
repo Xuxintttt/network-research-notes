@@ -1,0 +1,81 @@
+def run():
+    if STATE.exists() and STOP.exists():
+        # If the authenticated controller died halfway through a transition,
+        # skip direct mode and resume the protected location.
+        try:
+            with mutex('control',.4):
+                if STATE.exists() and STOP.exists():
+                    validate()
+                    resume_protection(machine())
+        except Failure:return
+    if stopped():return
+    with mutex('daemon'):
+        if stopped():return
+        # Never switch to Automatic from the watchdog, including on errors or reboot.
+        watch=relay=None
+        last_scan=0
+        failures=0
+        account=None
+        try:
+            while not stopped():
+                delay=5
+                try:
+                    with mutex('control',8):
+                        if stopped():break
+                        if not (PRIVATE/'ready').exists():
+                            guard('lock');raise Failure('连接准备未完成，请主动断开后重试')
+                        validate()
+                        m=machine()
+                        if not account:account=runpy.run_path(str(ROOT/'cleanup.py'))
+                        if not watch or watch.poll() is not None:
+                            guard('lock')
+                            watch=sp.Popen([PY,'-I',ROOT/'guard.py','watch'],stdin=sp.DEVNULL)
+                            watch_started=time.monotonic()
+                            time.sleep(.3)
+                        if watch_stalled(watch.pid,watch_started):
+                            stopchild(watch)
+                            guard('lock')
+                            raise Failure('独立守护心跳中断，正在恢复')
+                        require(watch.poll() is None,'独立守护未就绪')
+                        guard('shutdown')
+                        lane(m)
+                        RECHECK.unlink(missing_ok=True)
+                        if stopped():break
+                        relay=sp.Popen([ROOT/'Relay'],stdin=sp.DEVNULL,stdout=sp.DEVNULL)
+                        started=time.monotonic()
+                    while not stopped() and not RECHECK.exists() and watch.poll() is None and relay.poll() is None:
+                        if time.monotonic()-last_scan>1.5:
+                            last_scan=time.monotonic()
+                            # A missed census never counts as permission to
+                            # switch. A full new census is required on exit.
+                            with contextlib.suppress(Exception):account['scan'](m['UID'])
+                        if watch_stalled(watch.pid,watch_started):
+                            status('独立守护心跳中断，准备重启');log('守护进程心跳失效')
+                            stopchild(watch)
+                            break
+                        if relay_stalled(relay.pid,started):
+                            status('本机转发心跳中断，准备重启');log('转发进程心跳失效')
+                            break
+                        time.sleep(.25)
+                    stopchild(relay);relay=None
+                    if stopped():break
+                    if RECHECK.exists():status('已收回许可，重新核验中')
+                    elif watch.poll() is not None:status('守护进程中断，正在恢复')
+                    else:
+                        try:
+                            previous=json.loads(STATUS.read_text())
+                            if time.monotonic()-started>=60:failures=0
+                            if previous.get('open') is False and 0<=time.time()-previous.get('time',0)<7:
+                                delay=pol['retry_delay'](previous.get('stage'),failures)
+                            if previous.get('open') or time.time()-previous.get('time',0)>7:status('隧道已停止，正在重连')
+                        except Exception:status('正在重新连接')
+                except Exception as e:report_error(e)
+                failures=min(3,failures+1)
+                for _ in range(round(delay*5)):
+                    if stopped() or RECHECK.exists():break
+                    time.sleep(.2)
+        finally:
+            stopchild(relay)
+            stopchild(watch)
+            if STATE.exists() and not STOP.exists():
+                with contextlib.suppress(Exception):guard('lock')

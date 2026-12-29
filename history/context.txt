@@ -1,0 +1,42 @@
+3.0.1  mac/policy.py  L158-L163
+
+def retry_delay(message,consecutive):
+    """Only shorten the delay after a known network interruption."""
+    transient=('独立出口采样重试仍未取得响应','SSH 通道失去响应','出口 SSH 已中断','Mac 心跳超时',
+               '出口 · SSH 连接在传输前中断','转发心跳超时','网关心跳中断','固定出口地区采样超时')
+    if not isinstance(message,str) or not message.startswith(transient):return 5
+    return (.4,1.2,2.4,5)[min(3,max(0,consecutive))]
+
+3.7.1  mac/solo.py  L289-L302
+
+def wifi_identity(m):
+    """Detect a change of Wi-Fi profile without saving SSIDs, BSSIDs or scans."""
+    if not m.get('LanBinding') or m.get('WiFiDHCP') is not True:return ''
+    try:
+        nic=m['Nic']
+        interface=call('/sbin/ifconfig',nic,timeout=2)
+        if 'status: active' not in interface:return ''
+        addr=re.search(r'(?m)^\s*ether ([0-9a-f:]+)',interface)
+        raw=call('/usr/sbin/scutil',stdin=('show State:/Network/Interface/'+nic+'/AirPort\nquit\n').encode(),timeout=2)
+        profile=re.search(r'(?m)^\s*ProfileID : ([0-9a-fA-F]{64})\s*$',raw)
+        if profile and int(profile[1],16):return 'profile-'+pol['digest'](profile[1])
+        if addr and pol['hardware'](addr[1]):return 'adapter-'+pol['digest'](addr[1])
+    except Exception:pass
+    return ''
+
+4.5.0  mac/solo.py  L394-L399
+
+def isolate_child(child):
+    # Even if PF verification fails we have to terminate the old process,
+    # then retry installing closed rules before the next launch.
+    try:guard('isolate')
+    finally:stopchild(child)
+    guard('lock')
+
+4.7.1  gateway/dns_check.go  L37
+
+	text, err := userCommand(ctx, g.cfg.Machine, "/usr/bin/dig", "@"+dnsIP, "+nosearch", "+time=5", "+tries=1", "+noall", "+answer", "+noedns", "example.com.", "NS", ptrControl, "PTR")
+
+4.7.1  gateway/dns.go  L426
+
+	ctx, cancel := context.WithTimeout(g.ctx, 7*time.Second)

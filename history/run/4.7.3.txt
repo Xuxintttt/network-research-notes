@@ -1,0 +1,190 @@
+def run():
+    if STATE.exists() and STOP.exists():
+        # If the authenticated controller died halfway through a transition,
+        # skip direct mode and resume the protected location.
+        try:
+            with mutex('control',.4):
+                if STATE.exists() and STOP.exists():
+                    validate()
+                    resume_protection(machine())
+        except Failure:return
+    if stopped():return
+    with mutex('daemon'):
+        if stopped():return
+        # Never switch to Automatic from the watchdog, including on errors or reboot.
+        watch=relay=None
+        watch_started=0
+        auto=pol['AutoLease']()
+        recovery=pol['RecoveryState']()
+        with contextlib.suppress(OSError):RECOVERY.unlink(missing_ok=True)
+        # On boot, restore deny rules even before a GUI login or keychain is available.
+        guard('isolate')
+        journal('locked','blocked')
+        attempts=0
+        was_down=False
+        last_scan=0
+        failures=0
+        account=None
+        wifi='';pending_wifi='';last_link=0
+        try:
+            while not stopped():
+                delay=5
+                try:
+                    with mutex('control',8):
+                        if stopped():break
+                        if not (PRIVATE/'ready').exists():
+                            guard('lock');raise Failure('连接准备未完成，请主动断开后重试')
+                        validate()
+                        m=machine()
+                        present=wifi_identity(m)
+                        if wifi and present and wifi.split('-')[0]==present.split('-')[0] and wifi!=present and not RENEW.exists():
+                            request_renewal(m)
+                        if not wifi:wifi=present
+                        request_auto_lease(auto,m,present,watch,watch_started)
+                        if RENEW.exists():
+                            # Revoke the previous /32 before acquiring an address.
+                            RECHECK.unlink(missing_ok=True)
+                            stopchild(relay);relay=None
+                            # One attempt per request. Even a killed DHCP client must
+                            # not repeatedly tear down the last usable protected link.
+                            try:
+                                with mutex('bridge',6):
+                                    request=pol['read_snapshot'](RENEW,limit=256)
+                                    if not isinstance(request,dict) or request.get('inProgress'):
+                                        restore_static(m)
+                                        raise Failure('上次换网被中断，已恢复受保护地址')
+                                    atomic(RENEW,dict(inProgress=True))
+                                    journal('dhcp_auto' if request.get('automatic') is True else 'dhcp_start')
+                                    try:
+                                        candidate=renew_wifi(m)
+                                        commit_lease(m,candidate,watch)
+                                    except Exception:
+                                        journal('dhcp_failed',m=m);raise
+                                    watch=None
+                                    m=candidate
+                                    guard('lock')
+                                    journal('dhcp_ok','blocked',m)
+                                    log('已更新受控 Wi-Fi 地址，准备重新核验')
+                            finally:
+                                auto.renewed(time.monotonic())
+                                RENEW.unlink(missing_ok=True)
+                                wifi=wifi_identity(m) or present;pending_wifi=''
+                                guard('lock')
+                        if not account:account=runpy.run_path(str(ROOT/'cleanup.py'))
+                        if not watch or watch.poll() is not None:
+                            guard('lock')
+                            watch=sp.Popen([PY,'-I',ROOT/'guard.py','watch'],stdin=sp.DEVNULL)
+                            watch_started=time.monotonic()
+                            time.sleep(.3)
+                        if watch_stalled(watch.pid,watch_started):
+                            stopchild(watch)
+                            guard('lock')
+                            raise Failure('独立守护心跳中断，正在恢复')
+                        require(watch.poll() is None,'独立守护未就绪')
+                        guard('lock')
+                        guard('shutdown')
+                        # Consume a user retry under the control lock, including
+                        # when lane() fails before a Relay can be started.
+                        if RECHECK.exists():
+                            auto.reset()
+                            RECHECK.unlink(missing_ok=True)
+                        try:lane(m)
+                        except Failure as problem:
+                            if str(problem)=='正在等待 Wi-Fi 链路' and not was_down:
+                                journal('wifi_down','blocked',m)
+                                was_down=True
+                            raise
+                        if was_down:
+                            journal('wifi_up','blocked',m)
+                            was_down=False
+                        if stopped():break
+                        with contextlib.suppress(OSError):ATTEMPT.unlink(missing_ok=True)
+                        relay=sp.Popen([ROOT/'Relay'],stdin=sp.DEVNULL,stdout=sp.DEVNULL)
+                        started=time.monotonic()
+                        stalled=False
+                    while not stopped() and not RECHECK.exists() and watch.poll() is None and relay.poll() is None:
+                        if not recovery.ready:
+                            sample=recovery.sample(pol['read_snapshot'](STATUS,private=False),
+                                relay.pid,time.time(),time.clock_gettime(time.CLOCK_MONOTONIC))
+                            record_recovery(sample)
+                            if sample:
+                                auto.reset()
+                                journal('opened' if sample['phase']=='first' else 'restored','checked',m,
+                                        dial_info(relay.pid,True),ms=sample['elapsed'],retry=attempts)
+                                attempts=0
+                        if time.monotonic()-last_link>2:
+                            last_link=time.monotonic()
+                            present=wifi_identity(m)
+                            if present and (not wifi or present.split('-')[0]!=wifi.split('-')[0]):wifi=present
+                            if present and present!=wifi:
+                                if pending_wifi==present:
+                                    break  # stop the relay before reacquiring the control lock
+                                pending_wifi=present
+                            else:pending_wifi=''
+                        if time.monotonic()-last_scan>1.5:
+                            last_scan=time.monotonic()
+                            # A missed census never counts as permission to
+                            # switch. A full new census is required on exit.
+                            with contextlib.suppress(Exception):account['scan'](m['UID'])
+                        if watch_stalled(watch.pid,watch_started):
+                            status('独立守护心跳中断，准备重启');log('守护进程心跳失效')
+                            stopchild(watch)
+                            break
+                        if relay_stalled(relay.pid,started):
+                            stalled=True
+                            status('本机转发心跳中断，准备重启');log('转发进程心跳失效')
+                            break
+                        time.sleep(.25)
+                    if stopped():
+                        stopchild(relay);relay=None;break
+                    prior=pol['read_snapshot'](STATUS,private=False)
+                    message=prior.get('stage','') if isinstance(prior,dict) else ''
+                    why=pol['break_reason'](message,relay.poll(),watch.poll() is not None,stalled,RECHECK.exists(),bool(pending_wifi or RENEW.exists()))
+                    event=recovery.interrupted(why,time.time(),time.clock_gettime(time.CLOCK_MONOTONIC))
+                    isolated=False
+                    pid=relay.pid
+                    try:
+                        isolate_child(relay)
+                        isolated=True
+                    finally:
+                        relay=None
+                        record_recovery(event)
+                        if why!='recheck':attempts+=1
+                        trace_failure(m,message,why,pid,attempts,isolated)
+                    if stopped():break
+                    # Only a failed pre-handshake dial of this isolated generation
+                    # can request renewal. Never infer it from the journal or UI.
+                    reason=dial_info(pid,False).get('reason') if why=='link' and isolated else None
+                    if note_lease_failure(auto,m,present,reason):continue
+                    if pending_wifi and not RECHECK.exists():continue
+                    if RECHECK.exists():status('已收回许可，重新核验中')
+                    elif watch.poll() is not None:status('守护进程中断，正在恢复')
+                    else:
+                        try:
+                            if time.monotonic()-started>=60:failures=0
+                            if why=='relay':delay=(.6,1.5,3,5)[min(3,failures)]
+                            elif prior.get('open') is False and 0<=time.time()-prior.get('time',0)<7:
+                                delay=pol['retry_delay'](message,failures)
+                            notice=message if prior.get('open') is False and message else '隧道已停止，直连已阻断，正在重连'
+                            status(notice[:160])
+                        except Exception:status('正在重新连接')
+                except Exception as e:
+                    if relay is not None:
+                        with contextlib.suppress(Exception):isolate_child(relay)
+                        relay=None
+                        record_recovery(recovery.interrupted('link',time.time(),time.clock_gettime(time.CLOCK_MONOTONIC)))
+                    if isinstance(e,LeaseFault):
+                        if note_lease_failure(auto,m,present,e.reason):continue
+                    else:auto.reset()
+                    report_error(e)
+                    if not isinstance(e,Failure) or str(e)!='正在等待 Wi-Fi 链路':
+                        journal(pol['event_reason'](str(e) if isinstance(e,Failure) else '','link',{}))
+                failures=min(3,failures+1)
+                for _ in range(round(delay*5)):
+                    if stopped() or RECHECK.exists():break
+                    time.sleep(.2)
+        finally:
+            stopchild(relay)
+            stopchild(watch)
+            if STATE.exists() and not STOP.exists():
+                with contextlib.suppress(Exception):guard('lock')

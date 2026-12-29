@@ -2,6 +2,16 @@
 
 **Xuxintttt · 网络系统与安全研究手记 · 2026 年 12 月**
 
+## [第十问](notes/10.md)
+
+打开 MiniGate Solo 的本地记录，能不能讲清同一个函数为什么改了六次？AI 的修复通过了测试，我为什么还觉得有问题？如果明年不能再用 AI，我最没把握维护什么？
+
+这篇开发复盘以七份 `run()` 原文和一次 DNS 计时反例回答前两问，第三问由我自己回答。它单独收录，前九问的四篇研究稿保持原版。
+
+[**读五页 PDF**](papers/10.pdf)　·　[看六次代码改动](history/changes.diff)　·　[核对 19 份快照和三组复验](history/README.md)
+
+## 前九问
+
 [**阅读 30 页合订本**](papers/collection.pdf)　·　[从开发记录看研究问题](RECORD.md)　·　[复算与实验指南](REPRODUCE.md)　·　[九问短答](DEFENSE.md)　·　[离线演示下载](https://github.com/Xuxintttt/network-research-notes/releases/download/v1.0/demo.html)
 
 下载还在走，小请求为什么卡住？网络检查通过了，这个结果还能信多久？授权已经过期，旧连接为什么还会回一条消息？

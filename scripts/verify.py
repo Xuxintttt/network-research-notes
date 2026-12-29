@@ -22,6 +22,7 @@ def verify():
     run('recompute.py')
     run('check_lab.py')
     run('check_lab.py','results/ssh-repeat.json')
+    subprocess.run([sys.executable,'-B',str(ROOT/'history'/'check.py')],cwd=ROOT,check=True)
     rows=json.loads((ROOT/'results'/'windows-replay.json').read_text())['runs']
     assert len({r['run'] for r in rows})==2
     assert all(r['checks']==155 and r['counterexamples']==1 and
