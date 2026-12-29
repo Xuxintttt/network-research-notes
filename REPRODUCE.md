@@ -2,6 +2,8 @@
 
 [研究目录](README.md) · [开发与证据记录](RECORD.md) · [版本清单](data/sources.json)
 
+v1.2 新增[《第九条 SSH 连接值多少？》](studies/ssh-sensitivity/review.md)的[数据索引](studies/ssh-sensitivity/DATA.md)和[独立复算方法](studies/ssh-sensitivity/README.md)。全仓检查会分别重算历史数据、两批本机计时及资源测量的随稿结果。无需重启原网关。
+
 第十问的 19 份源码快照、函数差异与三组 DNS 复验见[专门的复现说明](history/README.md)。下方的总检查也会核对这组随稿记录，不会启动网络组件。
 
 在本文集的仓库根目录执行。示例使用 CPython 3.12，请保留断言，不要启用 -O。实验无需访问任何实际服务器、热点或配对设备。下载依赖和公开仓库需要网络，拿到文件后可以离线验证。

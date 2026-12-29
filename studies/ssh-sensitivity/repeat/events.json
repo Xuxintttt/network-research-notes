@@ -1,0 +1,53 @@
+{
+  "connections": 96,
+  "events": [
+    {
+      "scope": "paramiko.transport.fixture_11.client",
+      "phase": "teardown",
+      "code": "10054",
+      "since_phase_ns": 276700
+    },
+    {
+      "scope": "paramiko.transport.fixture_13.client",
+      "phase": "teardown",
+      "code": "10054",
+      "since_phase_ns": 282700
+    },
+    {
+      "scope": "paramiko.transport.fixture_24.client",
+      "phase": "teardown",
+      "code": "10054",
+      "since_phase_ns": 192300
+    },
+    {
+      "scope": "paramiko.transport.fixture_29.client",
+      "phase": "teardown",
+      "code": "10054",
+      "since_phase_ns": 215000
+    },
+    {
+      "scope": "paramiko.transport.fixture_67.client",
+      "phase": "teardown",
+      "code": "10054",
+      "since_phase_ns": 192100
+    },
+    {
+      "scope": "paramiko.transport.fixture_78.client",
+      "phase": "teardown",
+      "code": "10054",
+      "since_phase_ns": 526700
+    },
+    {
+      "scope": "paramiko.transport.fixture_86.client",
+      "phase": "teardown",
+      "code": "10054",
+      "since_phase_ns": 256000
+    },
+    {
+      "scope": "paramiko.transport.fixture_96.client",
+      "phase": "teardown",
+      "code": "10054",
+      "since_phase_ns": 241700
+    }
+  ]
+}

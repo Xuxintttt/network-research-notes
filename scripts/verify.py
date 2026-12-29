@@ -23,6 +23,10 @@ def verify():
     run('check_lab.py')
     run('check_lab.py','results/ssh-repeat.json')
     subprocess.run([sys.executable,'-B',str(ROOT/'history'/'check.py')],cwd=ROOT,check=True)
+    study=ROOT/'studies'/'ssh-sensitivity'
+    subprocess.run([sys.executable,'-I','-B',str(study/'verify.py')],cwd=study,check=True)
+    for dataset in ('pairs.csv','windows.csv'):
+        assert (ROOT/'data'/dataset).read_bytes()==(study/'data'/dataset).read_bytes(),dataset
     rows=json.loads((ROOT/'results'/'windows-replay.json').read_text())['runs']
     assert len({r['run'] for r in rows})==2
     assert all(r['checks']==155 and r['counterexamples']==1 and

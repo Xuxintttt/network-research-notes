@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 157" width="960" height="314">
+<title>各轮相对独立预热传输的平均耗时差</title><rect width="480" height="157" fill="white"/>
+<text x="5" y="13" font-family="Noto Serif SC,Songti SC,serif" font-size="9.8" text-anchor="start" font-weight="400">相对独立预热</text>
+<text x="470" y="13" font-family="Noto Serif SC,Songti SC,serif" font-size="9.7" text-anchor="end" font-weight="400">每点一个下载区组，横轴为毫秒</text>
+<line x1="5.000" x2="474.000" y1="20.000" y2="20.000" stroke="black" stroke-width="0.65"/>
+<line x1="115.000" x2="115.000" y1="23.000" y2="131.000" stroke="black" stroke-width="0.35" stroke-dasharray="2,3"/>
+<text x="115" y="145" font-family="Noto Serif SC,Songti SC,serif" font-size="9.5" text-anchor="middle" font-weight="400">-1</text>
+<line x1="171.000" x2="171.000" y1="23.000" y2="131.000" stroke="black" stroke-width="0.7"/>
+<text x="171" y="145" font-family="Noto Serif SC,Songti SC,serif" font-size="9.5" text-anchor="middle" font-weight="400">0</text>
+<line x1="227.000" x2="227.000" y1="23.000" y2="131.000" stroke="black" stroke-width="0.35" stroke-dasharray="2,3"/>
+<text x="227" y="145" font-family="Noto Serif SC,Songti SC,serif" font-size="9.5" text-anchor="middle" font-weight="400">1</text>
+<line x1="283.000" x2="283.000" y1="23.000" y2="131.000" stroke="black" stroke-width="0.35" stroke-dasharray="2,3"/>
+<text x="283" y="145" font-family="Noto Serif SC,Songti SC,serif" font-size="9.5" text-anchor="middle" font-weight="400">2</text>
+<line x1="339.000" x2="339.000" y1="23.000" y2="131.000" stroke="black" stroke-width="0.35" stroke-dasharray="2,3"/>
+<text x="339" y="145" font-family="Noto Serif SC,Songti SC,serif" font-size="9.5" text-anchor="middle" font-weight="400">3</text>
+<line x1="395.000" x2="395.000" y1="23.000" y2="131.000" stroke="black" stroke-width="0.35" stroke-dasharray="2,3"/>
+<text x="395" y="145" font-family="Noto Serif SC,Songti SC,serif" font-size="9.5" text-anchor="middle" font-weight="400">4</text>
+<line x1="451.000" x2="451.000" y1="23.000" y2="131.000" stroke="black" stroke-width="0.35" stroke-dasharray="2,3"/>
+<text x="451" y="145" font-family="Noto Serif SC,Songti SC,serif" font-size="9.5" text-anchor="middle" font-weight="400">5</text>
+<text x="5" y="38" font-family="Noto Serif SC,Songti SC,serif" font-size="10.6" text-anchor="start" font-weight="400">共享 / 初测</text>
+<line x1="112.000" x2="451.000" y1="35.000" y2="35.000" stroke="black" stroke-width="0.3" stroke-dasharray="2,3"/>
+<circle cx="176.05586648000002" cy="26.200" r="1.8" stroke="black" fill="black"/>
+<circle cx="167.68106648" cy="27.800" r="1.8" stroke="black" fill="black"/>
+<circle cx="169.5048" cy="29.400" r="1.8" stroke="black" fill="black"/>
+<circle cx="167.72866648000002" cy="31.000" r="1.8" stroke="black" fill="black"/>
+<circle cx="169.87346648" cy="32.600" r="1.8" stroke="black" fill="black"/>
+<circle cx="159.28573352" cy="34.200" r="1.8" stroke="black" fill="black"/>
+<circle cx="173.94933352" cy="35.800" r="1.8" stroke="black" fill="black"/>
+<circle cx="172.07333352" cy="37.400" r="1.8" stroke="black" fill="black"/>
+<circle cx="191.41666648" cy="39.000" r="1.8" stroke="black" fill="black"/>
+<circle cx="160.6204" cy="40.600" r="1.8" stroke="black" fill="black"/>
+<circle cx="175.59386648" cy="42.200" r="1.8" stroke="black" fill="black"/>
+<circle cx="172.876" cy="43.800" r="1.8" stroke="black" fill="black"/>
+<text x="5" y="64" font-family="Noto Serif SC,Songti SC,serif" font-size="10.6" text-anchor="start" font-weight="400">共享 / 复验</text>
+<line x1="112.000" x2="451.000" y1="61.000" y2="61.000" stroke="black" stroke-width="0.3" stroke-dasharray="2,3"/>
+<circle cx="167.80986647999998" cy="52.200" r="1.8" stroke="black" fill="white"/>
+<circle cx="168.11973352" cy="53.800" r="1.8" stroke="black" fill="white"/>
+<circle cx="163.82453352" cy="55.400" r="1.8" stroke="black" fill="white"/>
+<circle cx="169.13240000000002" cy="57.000" r="1.8" stroke="black" fill="white"/>
+<circle cx="177.67613352" cy="58.600" r="1.8" stroke="black" fill="white"/>
+<circle cx="180.16626648" cy="60.200" r="1.8" stroke="black" fill="white"/>
+<circle cx="176.78106648" cy="61.800" r="1.8" stroke="black" fill="white"/>
+<circle cx="161.00213352" cy="63.400" r="1.8" stroke="black" fill="white"/>
+<circle cx="169.1856" cy="65.000" r="1.8" stroke="black" fill="white"/>
+<circle cx="177.9216" cy="66.600" r="1.8" stroke="black" fill="white"/>
+<circle cx="164.14186648" cy="68.200" r="1.8" stroke="black" fill="white"/>
+<circle cx="161.15800000000002" cy="69.800" r="1.8" stroke="black" fill="white"/>
+<text x="5" y="90" font-family="Noto Serif SC,Songti SC,serif" font-size="10.6" text-anchor="start" font-weight="400">新建 / 初测</text>
+<line x1="112.000" x2="451.000" y1="87.000" y2="87.000" stroke="black" stroke-width="0.3" stroke-dasharray="2,3"/>
+<circle cx="400.68026648" cy="78.200" r="1.8" stroke="black" fill="black"/>
+<circle cx="388.05973352" cy="79.800" r="1.8" stroke="black" fill="black"/>
+<circle cx="391.65306648" cy="81.400" r="1.8" stroke="black" fill="black"/>
+<circle cx="391.66986648" cy="83.000" r="1.8" stroke="black" fill="black"/>
+<circle cx="378.228" cy="84.600" r="1.8" stroke="black" fill="black"/>
+<circle cx="392.08426648" cy="86.200" r="1.8" stroke="black" fill="black"/>
+<circle cx="377.91066648" cy="87.800" r="1.8" stroke="black" fill="black"/>
+<circle cx="386.656" cy="89.400" r="1.8" stroke="black" fill="black"/>
+<circle cx="404.59653352000004" cy="91.000" r="1.8" stroke="black" fill="black"/>
+<circle cx="393.85666648000006" cy="92.600" r="1.8" stroke="black" fill="black"/>
+<circle cx="401.90946648" cy="94.200" r="1.8" stroke="black" fill="black"/>
+<circle cx="400.37973352" cy="95.800" r="1.8" stroke="black" fill="black"/>
+<text x="5" y="116" font-family="Noto Serif SC,Songti SC,serif" font-size="10.6" text-anchor="start" font-weight="400">新建 / 复验</text>
+<line x1="112.000" x2="451.000" y1="113.000" y2="113.000" stroke="black" stroke-width="0.3" stroke-dasharray="2,3"/>
+<circle cx="400.94066648" cy="104.200" r="1.8" stroke="black" fill="white"/>
+<circle cx="412.91720000000004" cy="105.800" r="1.8" stroke="black" fill="white"/>
+<circle cx="420.57333352" cy="107.400" r="1.8" stroke="black" fill="white"/>
+<circle cx="405.02306648" cy="109.000" r="1.8" stroke="black" fill="white"/>
+<circle cx="384.10053352" cy="110.600" r="1.8" stroke="black" fill="white"/>
+<circle cx="373.33173352" cy="112.200" r="1.8" stroke="black" fill="white"/>
+<circle cx="380.2244" cy="113.800" r="1.8" stroke="black" fill="white"/>
+<circle cx="403.8816" cy="115.400" r="1.8" stroke="black" fill="white"/>
+<circle cx="408.49226648" cy="117.000" r="1.8" stroke="black" fill="white"/>
+<circle cx="376.65253352" cy="118.600" r="1.8" stroke="black" fill="white"/>
+<circle cx="387.874" cy="120.200" r="1.8" stroke="black" fill="white"/>
+<circle cx="379.83706648" cy="121.800" r="1.8" stroke="black" fill="white"/>
+<line x1="111.000" x2="454.000" y1="131.000" y2="131.000" stroke="black" stroke-width="0.65"/>
+</svg>

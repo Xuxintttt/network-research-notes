@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>从 8 到 9 条 · SSH 模型的分界</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#141917);--ink:light-dark(#1b2927,#f5f5ed);--accent:light-dark(#026452,#70d4c4);--other:light-dark(#a34417,#fbb688);--line:color-mix(in srgb,var(--ink) 18%,transparent);--sub:color-mix(in srgb,var(--ink) 73%,var(--bg));background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:auto;padding:clamp(16px,4vw,48px);max-width:1000px}
+header,.hrow,.inputs,nav,.bar{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+header,footer{color:var(--sub);padding:8px 0;font-size:.87rem;border-bottom:1px solid var(--line)}
+footer{border-bottom:0;border-top:1px solid var(--line);margin-top:26px}
+h1,h2,strong{font-family:"Noto Serif SC","SimSun",serif}h1{font-size:clamp(26px,4vw,38px);margin:.7em 0 .2em}h2{font-size:1.22rem;margin:1em 0 .4em}p{margin:6px 0 13px}
+.muted{color:var(--sub);font-size:.92em}strong{font-size:1.5em;color:var(--accent)}.inputs{align-items:end;margin:24px 0 15px;gap:20px}
+label{flex:1 1 240px;min-width:0}select,button,input{color:inherit;background:var(--bg);font:inherit;border:1px solid var(--line);border-radius:5px;padding:8px;min-height:44px}
+select,input{display:block;width:100%;margin-top:5px}button{cursor:pointer}button:enabled:hover,button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
+nav{justify-content:start;gap:6px}nav button{min-width:60px;padding:4px 12px}section{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.hrow{align-items:center}code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.bar{align-items:center;display:grid;grid-template-columns:3em minmax(30px,1fr) 3.9em;gap:8px;margin:.35em 0}.track{height:15px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.track div{height:100%;background:var(--accent)}.count{text-align:right}.bar.win{color:var(--other);font-weight:600}.bar.win .track div{background:var(--other)}.verdict{color:var(--accent)}
+#eq{overflow-wrap:anywhere}.compact{font-size:.9em} #bars{padding:4px 0 6px}
+@media(max-width:560px){.inputs{gap:8px}.hrow{gap:5px}nav button{font-size:.94rem}header{gap:2px}.bar{margin:.6em 0}}
+</style>
+<header><span>SSH 复用 · 数据复核</span><span>原始 64 对 / 3 轮</span></header>
+<main>
+<h1>第九条连接值多少？</h1>
+<p class="muted">把观测差分临时当作干扰系数，检查结论离决策边界有多远。成本是输入假设，无法由历史记录直接读出。</p>
+<div class="inputs">
+<label>差分尺度 A<select id="sample"><option value="strict_both">严格入窗 · P1、P2 对 I1</option><option value="tie">舍入演示 · 0.7200 秒</option><option value="strict_P1">严格入窗 · P1 对 I1</option><option value="strict_P2">严格入窗 · P2 对 I1</option><option value="start_both">按起点重分 · P1、P2 对 I1</option><option value="start_P1">按起点重分 · P1 对 I1</option><option value="start_P2">按起点重分 · P2 对 I1</option></select></label>
+<label>单连接摊销成本 B（毫秒／请求）<input id="b" type="number" value="10" step="0.001" min="0.001" max="1000"></label>
+</div>
+<nav id="prices" aria-label="原稿的假设成本"></nav>
+<section aria-live="polite">
+<div class="hrow"><strong id="choice"></strong><span id="scale"></span></div>
+<p id="eq"></p><p class="muted" id="edge"></p>
+</section>
+<section>
+<h2>严格口径逐个删除一对，会选几条？</h2>
+<p class="muted">下图固定使用严格窗口中的 41 对，每次只删除一对，并应用上方的 B。选中的原始解用强调色和星号标记。</p>
+<div id="bars"></div>
+<p id="count" class="verdict"></p>
+<div class="inputs">
+<label>检查某一对的影响<select id="drop"></select></label>
+<div id="detail" aria-live="polite"></div>
+</div>
+</section>
+<footer>此处的 41 次删除高度重叠，频数不等于概率。搜索 m＝1 至 16，比较 A/m + Bm，公共项已消去。差分为负时停止代入。</footer>
+</main>
+<script>
+const db={
+  "A_div_B": 72.03824563492063,
+  "B_at_8_9_ms": 10.005311893738977,
+  "B_at_9_10_ms": 8.004249514991182,
+  "J8_minus_J9_us": 5.311893738977072,
+  "alternate_envelope": {
+    "common_optima": [],
+    "maximum_regret_ms": {
+      "1": 664.5116543209876,
+      "10": 18.93152671957672,
+      "11": 26.05855309042809,
+      "12": 33.6644083994709,
+      "13": 41.63859366096866,
+      "14": 49.90218102796674,
+      "15": 58.39729007936508,
+      "16": 67.08051049933863,
+      "2": 255.7238487654321,
+      "3": 126.12791358024691,
+      "4": 66.32994598765433,
+      "5": 34.45116543209877,
+      "6": 16.531978395061728,
+      "7": 6.589701940035273,
+      "8": 6.8322041997354495,
+      "9": 12.4429389329806
+    },
+    "minimax": [
+      7
+    ]
+  },
+  "assignment": {
+    "analytic_minimum_2_n4": "11/12",
+    "p_one_fifth_2_n4": "573/625",
+    "uniform_2_n4": "15/16",
+    "weighted_formula_comparisons": 320,
+    "weighted_two_slot_checks": 1470
+  },
+  "contrast": {
+    "start_P1": {
+      "cells": [
+        7,
+        8,
+        7,
+        9
+      ],
+      "contrast_fraction": "-8303009/63000000",
+      "contrast_s": -0.13179379365079366,
+      "means_s": [
+        -0.0022674285714285713,
+        -0.787032,
+        0.12538914285714287,
+        -0.7911692222222222
+      ],
+      "model_m_at_10ms": null
+    },
+    "start_P2": {
+      "cells": [
+        7,
+        8,
+        7,
+        9
+      ],
+      "contrast_fraction": "96244847/126000000",
+      "contrast_s": 0.7638479920634921,
+      "means_s": [
+        0.48660585714285715,
+        -1.1938005,
+        0.12538914285714287,
+        -0.7911692222222222
+      ],
+      "model_m_at_10ms": [
+        9
+      ]
+    },
+    "start_both": {
+      "cells": [
+        14,
+        16,
+        7,
+        9
+      ],
+      "contrast_fraction": "79638829/252000000",
+      "contrast_s": 0.3160270992063492,
+      "means_s": [
+        0.24216921428571428,
+        -0.99041625,
+        0.12538914285714287,
+        -0.7911692222222222
+      ],
+      "model_m_at_10ms": [
+        6
+      ]
+    },
+    "strict_P1": {
+      "cells": [
+        6,
+        7,
+        6,
+        9
+      ],
+      "contrast_fraction": "15076361/18000000",
+      "contrast_s": 0.8375756111111111,
+      "means_s": [
+        0.4641325,
+        -1.403664,
+        0.23905166666666666,
+        -0.7911692222222222
+      ],
+      "model_m_at_10ms": [
+        9
+      ]
+    },
+    "strict_P2": {
+      "cells": [
+        6,
+        7,
+        6,
+        9
+      ],
+      "contrast_fraction": "19000463/31500000",
+      "contrast_s": 0.6031893015873016,
+      "means_s": [
+        0.7080743333333334,
+        -0.9253358571428572,
+        0.23905166666666666,
+        -0.7911692222222222
+      ],
+      "model_m_at_10ms": [
+        8
+      ]
+    },
+    "strict_both": {
+      "cells": [
+        12,
+        14,
+        6,
+        9
+      ],
+      "contrast_fraction": "181536379/252000000",
+      "contrast_s": 0.7203824563492064,
+      "means_s": [
+        0.5861034166666667,
+        -1.1644999285714286,
+        0.23905166666666666,
+        -0.7911692222222222
+      ],
+      "model_m_at_10ms": [
+        9
+      ]
+    }
+  },
+  "costs_less_C_at_10ms": {
+    "1": 0.7303824563492064,
+    "10": 0.17203824563492062,
+    "11": 0.1754893142135642,
+    "12": 0.18003187136243387,
+    "13": 0.1854140351037851,
+    "14": 0.19145588973922903,
+    "15": 0.1980254970899471,
+    "16": 0.2050239035218254,
+    "2": 0.38019122817460316,
+    "3": 0.27012748544973547,
+    "4": 0.22009561408730158,
+    "5": 0.19407649126984128,
+    "6": 0.18006374272486772,
+    "7": 0.17291177947845804,
+    "8": 0.1700478070436508,
+    "9": 0.17004249514991182
+  },
+  "drop_cross_window_assignments": {
+    "I1#15": "during",
+    "P1#14": "during",
+    "P1#7": "before",
+    "P2#14": "during",
+    "P2#7": "before"
+  },
+  "gap_relative_to_J8_less_C": 3.1237649172467856e-05,
+  "leave_one_pair_out": {
+    "I1#0": {
+      "contrast_s": 0.7689939285714286,
+      "m": [
+        9
+      ]
+    },
+    "I1#1": {
+      "contrast_s": 0.6815471785714285,
+      "m": [
+        8
+      ]
+    },
+    "I1#10": {
+      "contrast_s": 0.5406093230158731,
+      "m": [
+        7
+      ]
+    },
+    "I1#11": {
+      "contrast_s": 0.612619523015873,
+      "m": [
+        8
+      ]
+    },
+    "I1#12": {
+      "contrast_s": 0.611264723015873,
+      "m": [
+        8
+      ]
+    },
+    "I1#13": {
+      "contrast_s": 1.108449123015873,
+      "m": [
+        11
+      ]
+    },
+    "I1#14": {
+      "contrast_s": 1.008443923015873,
+      "m": [
+        10
+      ]
+    },
+    "I1#2": {
+      "contrast_s": 0.6926499285714286,
+      "m": [
+        8
+      ]
+    },
+    "I1#3": {
+      "contrast_s": 0.7082360535714286,
+      "m": [
+        8
+      ]
+    },
+    "I1#4": {
+      "contrast_s": 0.7372038035714286,
+      "m": [
+        9
+      ]
+    },
+    "I1#5": {
+      "contrast_s": 0.7362575535714285,
+      "m": [
+        9
+      ]
+    },
+    "I1#6": {
+      "contrast_s": 0.6721364285714285,
+      "m": [
+        8
+      ]
+    },
+    "I1#7": {
+      "contrast_s": 0.7618576785714286,
+      "m": [
+        9
+      ]
+    },
+    "I1#8": {
+      "contrast_s": 0.7245595535714285,
+      "m": [
+        9
+      ]
+    },
+    "I1#9": {
+      "contrast_s": 0.440908123015873,
+      "m": [
+        7
+      ]
+    },
+    "P1#0": {
+      "contrast_s": 0.7130907585470085,
+      "m": [
+        8
+      ]
+    },
+    "P1#1": {
+      "contrast_s": 0.771012297008547,
+      "m": [
+        9
+      ]
+    },
+    "P1#10": {
+      "contrast_s": 0.8609859487734488,
+      "m": [
+        9
+      ]
+    },
+    "P1#11": {
+      "contrast_s": 0.7375493124098124,
+      "m": [
+        9
+      ]
+    },
+    "P1#12": {
+      "contrast_s": 0.8878685851370851,
+      "m": [
+        9
+      ]
+    },
+    "P1#13": {
+      "contrast_s": 0.7970794033189034,
+      "m": [
+        9
+      ]
+    },
+    "P1#2": {
+      "contrast_s": 0.7046614508547009,
+      "m": [
+        8
+      ]
+    },
+    "P1#3": {
+      "contrast_s": 0.7340855277777778,
+      "m": [
+        9
+      ]
+    },
+    "P1#4": {
+      "contrast_s": 0.6948701431623932,
+      "m": [
+        8
+      ]
+    },
+    "P1#5": {
+      "contrast_s": 0.5600259893162394,
+      "m": [
+        8
+      ]
+    },
+    "P1#6": {
+      "contrast_s": 0.736150373931624,
+      "m": [
+        9
+      ]
+    },
+    "P1#8": {
+      "contrast_s": 0.5662797669552669,
+      "m": [
+        8
+      ]
+    },
+    "P1#9": {
+      "contrast_s": 0.5390613124098124,
+      "m": [
+        7
+      ]
+    },
+    "P2#0": {
+      "contrast_s": 0.6414430662393162,
+      "m": [
+        8
+      ]
+    },
+    "P2#1": {
+      "contrast_s": 0.7542204508547009,
+      "m": [
+        9
+      ]
+    },
+    "P2#10": {
+      "contrast_s": 0.6893098578643578,
+      "m": [
+        8
+      ]
+    },
+    "P2#11": {
+      "contrast_s": 0.9182592215007215,
+      "m": [
+        10
+      ]
+    },
+    "P2#12": {
+      "contrast_s": 0.759701676046176,
+      "m": [
+        9
+      ]
+    },
+    "P2#13": {
+      "contrast_s": 0.7565576760461761,
+      "m": [
+        9
+      ]
+    },
+    "P2#2": {
+      "contrast_s": 0.7234210662393162,
+      "m": [
+        9
+      ]
+    },
+    "P2#3": {
+      "contrast_s": 0.7662812200854701,
+      "m": [
+        9
+      ]
+    },
+    "P2#4": {
+      "contrast_s": 0.8035230662393162,
+      "m": [
+        9
+      ]
+    },
+    "P2#5": {
+      "contrast_s": 0.7444121431623931,
+      "m": [
+        9
+      ]
+    },
+    "P2#6": {
+      "contrast_s": 0.7381568354700855,
+      "m": [
+        9
+      ]
+    },
+    "P2#8": {
+      "contrast_s": 0.5783943124098124,
+      "m": [
+        8
+      ]
+    },
+    "P2#9": {
+      "contrast_s": 0.5535424033189034,
+      "m": [
+        7
+      ]
+    }
+  },
+  "loo_m_by_cost_ms": {
+    "10": {
+      "10": 2,
+      "11": 1,
+      "7": 4,
+      "8": 14,
+      "9": 20
+    },
+    "100": {
+      "2": 7,
+      "3": 34
+    },
+    "200": {
+      "2": 41
+    },
+    "50": {
+      "3": 7,
+      "4": 32,
+      "5": 2
+    },
+    "500": {
+      "1": 39,
+      "2": 2
+    }
+  },
+  "margin_A_ms": 0.3824563492063492,
+  "method": "Historical paired records only. Group order: S during, S before, I during, I before.",
+  "original_scale": 0.7203824563492064,
+  "original_scenarios": {
+    "10": [
+      9
+    ],
+    "100": [
+      3
+    ],
+    "200": [
+      2
+    ],
+    "50": [
+      4
+    ],
+    "500": [
+      1
+    ]
+  },
+  "paired_round_envelope": {
+    "common_optima": [],
+    "maximum_regret_ms": {
+      "1": 664.5116543209876,
+      "10": 4.9202674603174605,
+      "11": 9.436728354978355,
+      "12": 14.867112433862435,
+      "13": 21.000514346764348,
+      "14": 27.686287414965985,
+      "15": 34.81395740740741,
+      "16": 42.300668650793654,
+      "2": 255.7238487654321,
+      "3": 126.12791358024691,
+      "4": 66.32994598765433,
+      "5": 34.45116543209877,
+      "6": 16.531978395061728,
+      "7": 6.589701940035273,
+      "8": 1.6329945987654322,
+      "9": 1.622370811287478
+    },
+    "minimax": [
+      9
+    ]
+  },
+  "priced_example": {
+    "common_optima": [],
+    "maximum_regret_ms": {
+      "1": 675.0,
+      "10": 7.285714285714286,
+      "11": 12.831168831168831,
+      "12": 19.285714285714285,
+      "13": 26.439560439560438,
+      "14": 34.142857142857146,
+      "15": 42.285714285714285,
+      "16": 50.785714285714285,
+      "2": 264.0,
+      "3": 133.0,
+      "4": 72.0,
+      "5": 39.0,
+      "6": 20.0,
+      "7": 9.0,
+      "8": 3.0,
+      "9": 2.9523809523809526
+    },
+    "minimax": [
+      9
+    ]
+  },
+  "strict_influence": {
+    "7": 4,
+    "8": 14,
+    "9": 20,
+    "10": 2,
+    "11": 1
+  },
+  "synthetic_identifiability_cases": 16,
+  "timeouts": {
+    "all": {
+      "b": 3,
+      "c": 1,
+      "exact_p": "5/8",
+      "mean_delta_s": -0.45470353125,
+      "n": 64
+    },
+    "start": {
+      "b": 2,
+      "c": 1,
+      "exact_p": "1",
+      "mean_delta_s": 0.24216921428571428,
+      "n": 14
+    },
+    "strict": {
+      "b": 2,
+      "c": 0,
+      "exact_p": "1/2",
+      "mean_delta_s": 0.5861034166666667,
+      "n": 12
+    }
+  }
+};
+const $=id=>document.getElementById(id);
+const show=(id,text)=>$(id).textContent=text;
+const opts=(a,b)=>{
+ if(a<0)return [];
+ const costs=Array.from({length:16},(_,i)=>a/(i+1)+b*(i+1)),low=Math.min(...costs);
+ return costs.flatMap((x,i)=>Math.abs(x-low)<1e-12?[i+1]:[])
+};
+const money=x=>Math.abs(x)<1e-12?'0':(Math.abs(x)<.001?(x*1e6).toFixed(3)+' 微秒':(x*1e3).toFixed(4)+' 毫秒');
+const data=Object.entries(db.leave_one_pair_out).sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true}));
+for(const [k,v] of data){
+ const e=document.createElement('option');e.value=k;e.textContent='删除 '+k;$('drop').append(e)
+}
+$('drop').value='P1#8';
+for(const n of [500,200,100,50,10,10.006]){
+ const e=document.createElement('button');e.type='button';e.textContent=n+' ms';e.value=n;
+ e.onclick=()=>{$('b').value=n;update()};$('prices').append(e)
+}
+function update(){
+ const b=$('b').valueAsNumber/1000;
+ const key=$('sample').value;
+ const a=key==='tie' ? .72 : db.contrast[key].contrast_s;
+ $('bars').replaceChildren();
+ for(const q of $('prices').children)q.setAttribute('aria-pressed',Number(q.value)===b*1000);
+ if(!Number.isFinite(b)||b<1e-6||b>1){
+  show('choice','请输入 0.001 到 1000 毫秒');
+  for (const k of ['detail','scale','eq','edge','count'])show(k,'');return
+ }
+ const m=opts(a,b);
+ show('scale','A = '+a.toFixed(9)+' 秒');
+ if(a<0){
+  show('choice','负差分，不能代入');show('eq','模型要求 A ≥ 0。不能把负数截成 0 再声称单连接最好。');show('edge','这一口径提示差分可能混有其他效应。')
+ }else{
+  show('choice',m.length===1?'条件最优 '+m[0]+' 条':m.join(' 与 ')+' 条并列');
+  const gap=a/72-b;
+  show('eq',Math.abs(gap)<1e-12?'8 条与 9 条成本相同。':(gap>0?'9 条比 8 条':'8 条比 9 条')+'每次少付 '+money(Math.abs(gap))+'。');
+  show('edge','8 与 9 的临界点在 A = '+(72*b).toFixed(6)+' 秒。固定当前 A 时，临界 B = '+(a*1000/72).toFixed(6)+' 毫秒。')
+ }
+ const orig=opts(db.original_scale,b);
+ const groups={};let changed=0;
+ for(const [k,v] of data){
+   const win=opts(v.contrast_s,b).join('/');groups[win]=(groups[win]||0)+1;
+   if(win!==orig.join('/'))changed++
+ }
+ for(const k of Object.keys(groups).sort((a,b)=>parseInt(a)-parseInt(b))){
+  const win=k===orig.join('/'),row=document.createElement('div'),lab=document.createElement('span'),bar=document.createElement('div'),fill=document.createElement('div'),count=document.createElement('span');
+  row.className='bar'+(win?' win':'');lab.textContent=k+(win?' *':'');bar.className='track';
+  fill.style.width=100*groups[k]/41+'%';count.className='count';count.textContent=groups[k]+' 次';
+  bar.append(fill);row.append(lab,bar,count);$('bars').append(row)
+ }
+ show('count','严格口径原解为 '+orig.join('/')+' 条。41 次中有 '+changed+' 次改变最优集合。');
+ const d=db.leave_one_pair_out[$('drop').value].contrast_s;
+ show('detail','其余 40 对得到 A = '+d.toFixed(6)+' 秒，选 '+opts(d,b).join('/')+' 条。')
+}
+for(const key of ['b','sample','drop'])$(key).addEventListener('input',update);update()
+</script>
+</html>

@@ -1,0 +1,20 @@
+{
+  "seed": 907250,
+  "repetitions": 5,
+  "seconds": 2.5,
+  "sizes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    8,
+    9
+  ],
+  "platform": "Windows",
+  "paramiko": "4.0.0",
+  "python": "3.12.14",
+  "psutil": "7.2.2",
+  "unit": "one fresh local Python process per pool, both SSH endpoints included",
+  "observations": "private bytes and handles on Windows; RSS and fds elsewhere"
+}

@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.pdf binary
+# Keep the byte-level checksums of the supplied experiments on all platforms.
+studies/ssh-sensitivity/** -text

@@ -1,0 +1,135 @@
+{
+  "blocks": 12,
+  "bytes": 584861184,
+  "cold": {
+    "exchange_ns": {
+      "max_ms": 0.3766,
+      "mean_ms": 0.20516806,
+      "median_ms": 0.1856,
+      "min_ms": 0.1317
+    },
+    "open_ns": {
+      "max_ms": 0.7383,
+      "mean_ms": 0.30680417,
+      "median_ms": 0.2787,
+      "min_ms": 0.1674
+    },
+    "setup_ns": {
+      "max_ms": 5.5339,
+      "mean_ms": 4.33565972,
+      "median_ms": 4.2952,
+      "min_ms": 3.2677
+    },
+    "total_ns": {
+      "max_ms": 5.9473,
+      "mean_ms": 4.84763194,
+      "median_ms": 4.8695,
+      "min_ms": 3.6741
+    }
+  },
+  "cold_minus_separate": {
+    "all_block_means_ms": [
+      4.10143333,
+      3.87606667,
+      3.94023333,
+      3.94053333,
+      3.7005,
+      3.94793333,
+      3.69483333,
+      3.851,
+      4.17136667,
+      3.97958333,
+      4.12338333,
+      4.09606667
+    ],
+    "max_ms": 4.17136667,
+    "mean_ms": 3.95191111,
+    "median_ms": 3.94423333,
+    "min_ms": 3.69483333,
+    "positive_blocks": 12
+  },
+  "family": [
+    "AF_INET"
+  ],
+  "fully_loaded": 216,
+  "records": 216,
+  "schedule_lateness": {
+    "max_ms": 0.9454,
+    "mean_ms": 0.34485648,
+    "median_ms": 0.34265,
+    "min_ms": 0.0301
+  },
+  "separate": {
+    "exchange_ns": {
+      "max_ms": 0.4389,
+      "mean_ms": 0.30976111,
+      "median_ms": 0.30435,
+      "min_ms": 0.1933
+    },
+    "open_ns": {
+      "max_ms": 0.9348,
+      "mean_ms": 0.58431806,
+      "median_ms": 0.54695,
+      "min_ms": 0.3064
+    },
+    "setup_ns": {
+      "max_ms": 0.0078,
+      "mean_ms": 0.00164167,
+      "median_ms": 0.0015,
+      "min_ms": 0.0008
+    },
+    "total_ns": {
+      "max_ms": 1.3126,
+      "mean_ms": 0.89572083,
+      "median_ms": 0.87545,
+      "min_ms": 0.5178
+    }
+  },
+  "shared": {
+    "exchange_ns": {
+      "max_ms": 0.4764,
+      "mean_ms": 0.28182083,
+      "median_ms": 0.2667,
+      "min_ms": 0.1765
+    },
+    "open_ns": {
+      "max_ms": 2.2879,
+      "mean_ms": 0.61773472,
+      "median_ms": 0.56215,
+      "min_ms": 0.3582
+    },
+    "setup_ns": {
+      "max_ms": 0.0613,
+      "mean_ms": 0.00309861,
+      "median_ms": 0.0015,
+      "min_ms": 0.0007
+    },
+    "total_ns": {
+      "max_ms": 2.4905,
+      "mean_ms": 0.90265417,
+      "median_ms": 0.8571,
+      "min_ms": 0.582
+    }
+  },
+  "shared_minus_separate": {
+    "all_block_means_ms": [
+      0.09028333,
+      -0.05926667,
+      -0.0267,
+      -0.05841667,
+      -0.02011667,
+      -0.20918333,
+      0.05266667,
+      0.01916667,
+      0.36458333,
+      -0.18535,
+      0.08203333,
+      0.0335
+    ],
+    "max_ms": 0.36458333,
+    "mean_ms": 0.00693333,
+    "median_ms": -0.000475,
+    "min_ms": -0.20918333,
+    "positive_blocks": 6
+  }
+}

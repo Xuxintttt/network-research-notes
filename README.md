@@ -1,6 +1,14 @@
-# 一条连接，九个问题
+# 网络系统与安全研究手记
 
-**Xuxintttt · 网络系统与安全研究手记 · 2026 年 12 月**
+**Xuxintttt · 2026 年 12 月**
+
+## [第九条 SSH 连接值多少？](studies/ssh-sensitivity/review.md)
+
+在假设每条连接每次请求摊销 10 毫秒的情景下，九条比八条只省 **5.31 微秒的模型成本**。换一种入窗规则，条件解从九条变成六条。哪些是数学结论，哪些还缺实测依据？
+
+这篇独立工程研究笔记重新分析 64 对历史请求，补充参数可识别性、稳健决策和非均匀分配的推导。另有 432 次本机 SSH 小消息、72 次关闭诊断与 35 次资源测量。两类网络环境分开报告，不能把计算示例当作池规模推荐。
+
+[**十页 PDF**](studies/ssh-sensitivity/sensitivity.pdf)　·　[数学推导与原始数据](studies/ssh-sensitivity/DATA.md)　·　[复算与实验过程](studies/ssh-sensitivity/README.md)　·　[离线交互演示](https://github.com/Xuxintttt/network-research-notes/releases/download/v1.2/ssh-sensitivity.html)　·　[保留的原始预印本](https://github.com/Xuxintttt/ssh-multiplexing-study/tree/ba6706e5f4c2c0e01046895fa690694ae9d7e5fe)
 
 ## [第十问](notes/10.md)
 
@@ -10,7 +18,7 @@
 
 [**读五页 PDF**](papers/10.pdf)　·　[看六次代码改动](history/changes.diff)　·　[核对 19 份快照和三组复验](history/README.md)
 
-## 前九问
+## 一条连接，九个问题
 
 [**阅读 30 页合订本**](papers/collection.pdf)　·　[从开发记录看研究问题](RECORD.md)　·　[复算与实验指南](REPRODUCE.md)　·　[九问短答](DEFENSE.md)　·　[离线演示下载](https://github.com/Xuxintttt/network-research-notes/releases/download/v1.0/demo.html)
 

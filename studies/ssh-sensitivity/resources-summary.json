@@ -1,0 +1,131 @@
+{
+  "idle_cpu_zero": 26,
+  "medians": {
+    "0": {
+      "handles_delta": 0,
+      "idle_cpu_ms_s": 0.0,
+      "init_cpu_ms": 0.0,
+      "private_KiB": 0.0,
+      "setup_ms": 0.009,
+      "threads_delta": 0
+    },
+    "1": {
+      "handles_delta": 39,
+      "idle_cpu_ms_s": 0.0,
+      "init_cpu_ms": 0.0,
+      "private_KiB": 104.0,
+      "setup_ms": 4.6812,
+      "threads_delta": 2
+    },
+    "2": {
+      "handles_delta": 78,
+      "idle_cpu_ms_s": 0.0,
+      "init_cpu_ms": 15.625,
+      "private_KiB": 276.0,
+      "setup_ms": 8.2435,
+      "threads_delta": 4
+    },
+    "3": {
+      "handles_delta": 117,
+      "idle_cpu_ms_s": 0.0,
+      "init_cpu_ms": 15.625,
+      "private_KiB": 316.0,
+      "setup_ms": 12.1706,
+      "threads_delta": 6
+    },
+    "4": {
+      "handles_delta": 156,
+      "idle_cpu_ms_s": 0.0,
+      "init_cpu_ms": 15.625,
+      "private_KiB": -192.0,
+      "setup_ms": 15.5528,
+      "threads_delta": 8
+    },
+    "8": {
+      "handles_delta": 312,
+      "idle_cpu_ms_s": 0.0,
+      "init_cpu_ms": 31.25,
+      "private_KiB": 532.0,
+      "setup_ms": 29.4824,
+      "threads_delta": 16
+    },
+    "9": {
+      "handles_delta": 351,
+      "idle_cpu_ms_s": 0.0,
+      "init_cpu_ms": 31.25,
+      "private_KiB": 1656.0,
+      "setup_ms": 33.8666,
+      "threads_delta": 18
+    }
+  },
+  "paired_9_minus_8": {
+    "handles_delta": {
+      "all": [
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "mean": 39,
+      "median": 39
+    },
+    "idle_cpu_ms_s": {
+      "all": [
+        0.0006089610029915704,
+        6.2491896050920115,
+        0.0,
+        -12.497609457263016,
+        0.0
+      ],
+      "mean": -1.2495621782336026,
+      "median": 0.0
+    },
+    "init_cpu_ms": {
+      "all": [
+        -15.625,
+        0.0,
+        0.0,
+        15.625,
+        15.625
+      ],
+      "mean": 3.125,
+      "median": 0.0
+    },
+    "private_KiB": {
+      "all": [
+        2168.0,
+        128.0,
+        232.0,
+        1124.0,
+        152.0
+      ],
+      "mean": 760.8,
+      "median": 232.0
+    },
+    "setup_ms": {
+      "all": [
+        2.8881000000000014,
+        2.2089,
+        6.376199999999997,
+        5.520900000000001,
+        2.7358999999999973
+      ],
+      "mean": 3.9459999999999993,
+      "median": 2.8881000000000014
+    },
+    "threads_delta": {
+      "all": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "mean": 2,
+      "median": 2
+    }
+  },
+  "reset_messages": 2,
+  "stderr_lines": 2
+}
