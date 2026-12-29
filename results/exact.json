@@ -1,0 +1,204 @@
+{
+  "delayed": {
+    "age_bounds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "comparisons": 55296,
+    "topologies": 512
+  },
+  "lease": {
+    "delay_clock_cases": 2400,
+    "expanded_belief_bound": 0,
+    "old_minus_one": 9,
+    "partitions": 4092,
+    "serial_minimum_blocks": 2
+  },
+  "pairs": {
+    "I-start": {
+      "both": 0,
+      "discordant": [],
+      "exact_two_sided": "1",
+      "mean_difference_sec": 0.125389143,
+      "n": 7,
+      "neither": 7,
+      "only_i": 0,
+      "only_s": 0,
+      "total_s_minus_i_us": 877724
+    },
+    "I-strict": {
+      "both": 0,
+      "discordant": [],
+      "exact_two_sided": "1",
+      "mean_difference_sec": 0.239051667,
+      "n": 6,
+      "neither": 6,
+      "only_i": 0,
+      "only_s": 0,
+      "total_s_minus_i_us": 1434310
+    },
+    "I1-start": {
+      "both": 0,
+      "discordant": [],
+      "exact_two_sided": "1",
+      "mean_difference_sec": 0.125389143,
+      "n": 7,
+      "neither": 7,
+      "only_i": 0,
+      "only_s": 0,
+      "total_s_minus_i_us": 877724
+    },
+    "I1-strict": {
+      "both": 0,
+      "discordant": [],
+      "exact_two_sided": "1",
+      "mean_difference_sec": 0.239051667,
+      "n": 6,
+      "neither": 6,
+      "only_i": 0,
+      "only_s": 0,
+      "total_s_minus_i_us": 1434310
+    },
+    "P1-start": {
+      "both": 0,
+      "discordant": [
+        "P1#8",
+        "P1#14"
+      ],
+      "exact_two_sided": "1",
+      "mean_difference_sec": -0.002267429,
+      "n": 7,
+      "neither": 5,
+      "only_i": 1,
+      "only_s": 1,
+      "total_s_minus_i_us": -15872
+    },
+    "P1-strict": {
+      "both": 0,
+      "discordant": [
+        "P1#8"
+      ],
+      "exact_two_sided": "1",
+      "mean_difference_sec": 0.4641325,
+      "n": 6,
+      "neither": 5,
+      "only_i": 0,
+      "only_s": 1,
+      "total_s_minus_i_us": 2784795
+    },
+    "P2-start": {
+      "both": 0,
+      "discordant": [
+        "P2#8"
+      ],
+      "exact_two_sided": "1",
+      "mean_difference_sec": 0.486605857,
+      "n": 7,
+      "neither": 6,
+      "only_i": 0,
+      "only_s": 1,
+      "total_s_minus_i_us": 3406241
+    },
+    "P2-strict": {
+      "both": 0,
+      "discordant": [
+        "P2#8"
+      ],
+      "exact_two_sided": "1",
+      "mean_difference_sec": 0.708074333,
+      "n": 6,
+      "neither": 5,
+      "only_i": 0,
+      "only_s": 1,
+      "total_s_minus_i_us": 4248446
+    },
+    "S-start": {
+      "both": 0,
+      "discordant": [
+        "P1#8",
+        "P1#14",
+        "P2#8"
+      ],
+      "exact_two_sided": "1",
+      "mean_difference_sec": 0.242169214,
+      "n": 14,
+      "neither": 11,
+      "only_i": 1,
+      "only_s": 2,
+      "total_s_minus_i_us": 3390369
+    },
+    "S-strict": {
+      "both": 0,
+      "discordant": [
+        "P1#8",
+        "P2#8"
+      ],
+      "exact_two_sided": "1/2",
+      "mean_difference_sec": 0.586103417,
+      "n": 12,
+      "neither": 10,
+      "only_i": 0,
+      "only_s": 2,
+      "total_s_minus_i_us": 7033241
+    },
+    "all": {
+      "both": 0,
+      "discordant": [
+        "P1#8",
+        "P1#14",
+        "P2#8",
+        "P2#17"
+      ],
+      "exact_two_sided": "5/8",
+      "mean_difference_sec": -0.454703531,
+      "n": 64,
+      "neither": 60,
+      "only_i": 1,
+      "only_s": 3,
+      "total_s_minus_i_us": -29101026
+    },
+    "phases": {
+      "after": 18,
+      "before": 23,
+      "during": 18,
+      "transition": 5
+    }
+  },
+  "pool": {
+    "cases": 415,
+    "costs": {
+      "1": "27/25",
+      "2": "439/400",
+      "3": "2111/2025",
+      "4": "6423/6400",
+      "5": "619/625",
+      "6": "32327/32400",
+      "7": "61239/60025",
+      "8": "107911/102400",
+      "9": "179723/164025",
+      "10": "11439/10000",
+      "11": "438127/366025",
+      "12": "650039/518400",
+      "13": "938211/714025"
+    },
+    "gap_three_hits": [
+      false,
+      true,
+      false
+    ],
+    "optimum": 5,
+    "round_robin_checks": 8928
+  },
+  "power": {
+    "baseline": {
+      "12": 0.00792503950197435,
+      "45": 0.7833147084900375,
+      "46": 0.8011314468625258,
+      "60": 0.9487917102799791
+    },
+    "minimum": 46,
+    "reverse_discordance_1_over_50_at_46": 0.5480539371708243
+  }
+}

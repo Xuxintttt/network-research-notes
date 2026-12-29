@@ -1,0 +1,306 @@
+{
+  "mac": {
+    "3fe7bc1ea6ae50217a8342c297b821d56f67bbd0": {
+      "added_gateway_route_rejected": true,
+      "extra_text_ignored": true,
+      "lines": {
+        "closed": {
+          "dhcp": 0,
+          "discovery": 0,
+          "endpoint": 2,
+          "management": 4,
+          "tunnel": 0
+        },
+        "dhcp": {
+          "dhcp": 7,
+          "discovery": 0,
+          "endpoint": 0,
+          "management": 0,
+          "tunnel": 0
+        },
+        "utun6": {
+          "dhcp": 0,
+          "discovery": 2,
+          "endpoint": 2,
+          "management": 4,
+          "tunnel": 2
+        }
+      },
+      "missing_router_rejected": true
+    },
+    "6c7e1bd42c0252df2f53fa3f65202c2633bb2818": {
+      "added_gateway_route_rejected": true,
+      "extra_text_ignored": true,
+      "lines": {
+        "closed": {
+          "dhcp": 0,
+          "discovery": 0,
+          "endpoint": 2,
+          "management": 4,
+          "tunnel": 0
+        },
+        "dhcp": {
+          "dhcp": 7,
+          "discovery": 0,
+          "endpoint": 0,
+          "management": 0,
+          "tunnel": 0
+        },
+        "utun6": {
+          "dhcp": 0,
+          "discovery": 2,
+          "endpoint": 2,
+          "management": 4,
+          "tunnel": 2
+        }
+      },
+      "missing_router_rejected": true
+    }
+  },
+  "server": {
+    "delete_failure": {
+      "events": [
+        "systemctl stop route",
+        "systemctl stop fire",
+        "nft delete table"
+      ],
+      "fixture_state": {
+        "active": false,
+        "boot": "first",
+        "files": [
+          "fire",
+          "route"
+        ],
+        "marker": false,
+        "pending": true,
+        "route": {
+          "dev": "test"
+        },
+        "seconds": 181,
+        "table": "ours",
+        "timer": true
+      },
+      "result": "rollback-nft"
+    },
+    "exact_boundary": {
+      "events": [
+        "verify_server"
+      ],
+      "fixture_state": {
+        "active": true,
+        "boot": "first",
+        "files": [
+          "fire",
+          "route"
+        ],
+        "marker": false,
+        "pending": true,
+        "route": {
+          "dev": "test",
+          "prefsrc": "example"
+        },
+        "seconds": 180,
+        "table": "ours",
+        "timer": true
+      },
+      "result": "expired"
+    },
+    "foreign_route": {
+      "events": [
+        "systemctl stop route",
+        "systemctl stop fire"
+      ],
+      "fixture_state": {
+        "active": false,
+        "boot": "first",
+        "files": [
+          "fire",
+          "route"
+        ],
+        "marker": false,
+        "pending": true,
+        "route": {
+          "dev": "other"
+        },
+        "seconds": 181,
+        "table": "ours",
+        "timer": true
+      },
+      "result": "route-drift"
+    },
+    "foreign_table": {
+      "events": [],
+      "fixture_state": {
+        "active": true,
+        "boot": "first",
+        "files": [
+          "fire",
+          "route"
+        ],
+        "marker": false,
+        "pending": true,
+        "route": {
+          "dev": "test",
+          "prefsrc": "example"
+        },
+        "seconds": 181,
+        "table": "changed",
+        "timer": true
+      },
+      "result": "foreign"
+    },
+    "foreign_unit": {
+      "events": [],
+      "fixture_state": {
+        "active": true,
+        "boot": "first",
+        "files": [
+          "fire",
+          "route"
+        ],
+        "marker": false,
+        "pending": true,
+        "route": {
+          "dev": "test",
+          "prefsrc": "example"
+        },
+        "seconds": 181,
+        "table": "ours",
+        "timer": true
+      },
+      "result": "foreign"
+    },
+    "lost_ack": {
+      "events": [
+        "verify_server",
+        "publish",
+        "unlink pending",
+        "systemctl stop timer.timer",
+        "verify_server",
+        "verify_server"
+      ],
+      "fixture_state": {
+        "active": true,
+        "boot": "first",
+        "files": [
+          "fire",
+          "route"
+        ],
+        "marker": true,
+        "pending": false,
+        "route": {
+          "dev": "test",
+          "prefsrc": "example"
+        },
+        "seconds": 190,
+        "table": "ours",
+        "timer": false
+      },
+      "result": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    "normal": {
+      "events": [
+        "systemctl stop route",
+        "systemctl stop fire",
+        "nft delete table",
+        "systemctl disable fire",
+        "unlink fire",
+        "systemctl disable route",
+        "unlink route",
+        "systemctl daemon-reload",
+        "archive"
+      ],
+      "fixture_state": {
+        "active": false,
+        "boot": "first",
+        "files": [],
+        "marker": false,
+        "pending": true,
+        "route": {
+          "dev": "test"
+        },
+        "seconds": 181,
+        "table": null,
+        "timer": true
+      },
+      "result": "restored"
+    },
+    "restart_unconfirmed": {
+      "events": [
+        "verify_server"
+      ],
+      "fixture_state": {
+        "active": false,
+        "boot": "next",
+        "files": [
+          "fire",
+          "route"
+        ],
+        "marker": false,
+        "pending": false,
+        "route": {
+          "dev": "test"
+        },
+        "seconds": 179,
+        "table": null,
+        "timer": false
+      },
+      "result": [
+        "unconfirmed",
+        "unconfirmed",
+        "services"
+      ]
+    },
+    "slow_publish": {
+      "events": [
+        "verify_server",
+        "publish",
+        "unlink pending",
+        "systemctl stop timer.timer"
+      ],
+      "fixture_state": {
+        "active": true,
+        "boot": "first",
+        "files": [
+          "fire",
+          "route"
+        ],
+        "marker": true,
+        "pending": false,
+        "route": {
+          "dev": "test",
+          "prefsrc": "example"
+        },
+        "seconds": 181,
+        "table": "ours",
+        "timer": false
+      },
+      "result": "confirmed"
+    },
+    "stale_tx": {
+      "events": [],
+      "fixture_state": {
+        "active": true,
+        "boot": "first",
+        "files": [
+          "fire",
+          "route"
+        ],
+        "marker": false,
+        "pending": true,
+        "route": {
+          "dev": "test",
+          "prefsrc": "example"
+        },
+        "seconds": 179,
+        "table": "ours",
+        "timer": true
+      },
+      "result": "tx"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 157" width="960" height="314">
+<title>三个阶段的规则行数</title><rect width="480" height="157" fill="white"/>
+<text x="63" y="18" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">阶段</text>
+<text x="197" y="18" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">配对管理</text>
+<text x="312" y="18" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">固定入口</text>
+<text x="422" y="18" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">DHCP</text>
+<line x1="8.000" x2="471.000" y1="26.000" y2="26.000" stroke="black" stroke-width="0.65"/>
+<text x="63" y="51" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="400">关闭待重连</text>
+<text x="163" y="51" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">4</text>
+<circle cx="178" cy="48.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="186" cy="48.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="194" cy="48.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="202" cy="48.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="210" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="218" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="226" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<text x="278" y="51" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">2</text>
+<circle cx="293" cy="48.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="301" cy="48.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="309" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="317" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="325" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="333" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="341" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<text x="388" y="51" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">0</text>
+<circle cx="403" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="411" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="419" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="427" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="435" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="443" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="451" cy="48.000" r="2.45" stroke="black" fill="white"/>
+<text x="63" y="91" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="400">独占取址</text>
+<text x="163" y="91" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">0</text>
+<circle cx="178" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="186" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="194" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="202" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="210" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="218" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="226" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<text x="278" y="91" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">0</text>
+<circle cx="293" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="301" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="309" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="317" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="325" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="333" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="341" cy="88.000" r="2.45" stroke="black" fill="white"/>
+<text x="388" y="91" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">7</text>
+<circle cx="403" cy="88.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="411" cy="88.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="419" cy="88.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="427" cy="88.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="435" cy="88.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="443" cy="88.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="451" cy="88.000" r="2.45" stroke="black" fill="black"/>
+<text x="63" y="131" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="400">隧道态</text>
+<text x="163" y="131" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">4</text>
+<circle cx="178" cy="128.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="186" cy="128.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="194" cy="128.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="202" cy="128.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="210" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="218" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="226" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<text x="278" y="131" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">2</text>
+<circle cx="293" cy="128.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="301" cy="128.000" r="2.45" stroke="black" fill="black"/>
+<circle cx="309" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="317" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="325" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="333" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="341" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<text x="388" y="131" font-family="Noto Serif SC,Songti SC,serif" font-size="10" text-anchor="middle" font-weight="650">0</text>
+<circle cx="403" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="411" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="419" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="427" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="435" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="443" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<circle cx="451" cy="128.000" r="2.45" stroke="black" fill="white"/>
+<line x1="8.000" x2="471.000" y1="148.000" y2="148.000" stroke="black" stroke-width="0.65"/>
+</svg>

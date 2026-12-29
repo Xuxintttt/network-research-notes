@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>一条连接，九个问题 · 模型演示</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#202724,#e7eae8);--paper:light-dark(#fcfbf7,#181d1b);--fine:color-mix(in srgb,var(--ink) 18%,transparent);--muted:color-mix(in srgb,var(--ink) 76%,var(--paper));--a:light-dark(#006751,#82dbc1);--b:light-dark(#a24214,#fab386);font:16px/1.75 "Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:960px;margin:auto;padding:clamp(16px,5vw,54px)}
+header,footer,.controls,.topics,label>span,.strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer,.muted{font-size:.88rem;color:var(--muted)}header{border-bottom:1px solid var(--ink);padding-bottom:12px;letter-spacing:.04em}
+h1,h2,strong{font-family:"Noto Serif SC","Songti SC",SimSun,serif}
+h1{font-size:clamp(27px,5.4vw,42px);margin:23px 0 15px;letter-spacing:.02em}
+h2{font-size:clamp(20px,3vw,26px);line-height:1.45;margin:28px 0 6px}
+p{margin:.5em 0}.topics{justify-content:flex-start;border-bottom:1px solid var(--fine);gap:clamp(9px,3vw,28px)}
+button,select,input{font:inherit;color:inherit;accent-color:var(--a)}
+button{min-height:44px;border:0;border-bottom:3px solid transparent;background:transparent;padding:0 0 5px;font-size:clamp(13px,2.9vw,16px)}
+button[aria-pressed=true]{font-weight:700;border-color:var(--a);color:var(--a)}
+button:hover{color:var(--a)}
+.controls{gap:22px;margin:20px 0 12px}.controls label{flex:1 1 240px;min-width:0}
+input,select{width:100%;margin:0;min-height:40px}select{display:block;border:1px solid var(--fine);background:var(--paper);padding:5px;border-radius:3px}
+output{color:var(--a);font-weight:700}
+.strip{border-top:1px solid var(--fine);padding-top:15px;align-items:baseline}
+strong{color:var(--a);font-weight:bold;font-size:1.5rem}
+.figure{margin:14px 0 6px}svg{display:block;overflow:visible;color:var(--ink);font:12px system-ui}
+.summary{min-height:55px;font-size:15px}footer{border-top:1px solid var(--fine);margin-top:24px;padding:13px 0}
+code{font-family:Georgia,serif;color:var(--ink);font-size:1.1rem}
+@media(max-width:580px){.controls{gap:5px}.topics{gap:12px}.controls label{flex:1 1 100%}button{min-height:48px}header{font-size:12px}.strip{gap:2px}.strip>span{width:100%}strong{font-size:1.3rem}input,select{min-height:44px}}
+</style>
+<main>
+<header><span>Xuxintttt　/　网络系统与安全研究手记</span><span>2026.12</span></header>
+<h1>一条连接，九个问题</h1>
+<nav class="topics" aria-label="选择推导">
+<button data-key="pool" aria-pressed="true">02　连接数</button>
+<button data-key="power" aria-pressed="false">03　功效</button>
+<button data-key="lease" aria-pressed="false">09　许可期限</button>
+</nav>
+<section id="pool">
+<h2>多开一条变差了，就该停吗？</h2>
+<p class="muted">每个阻塞源剩余 1 秒。目标和各源独立均匀分配。公共成本取零。</p>
+<div class="controls">
+<label><span>重叠阻塞源数 <output id="rv"></output></span><input type="range" id="r" min="1" max="8" value="4"></label>
+<label><span>每条连接的成本 B <output id="bv"></output></span><input type="range" id="b" min="1" max="25" value="8"></label>
+</div></section>
+<section id="power" hidden>
+<h2>从两次超时到 80% 检出把握</h2>
+<p class="muted">双侧精确 McNemar 检验，显著性水平 0.05。假定真实超时率恰为 1/6 和 0，各对独立。至少六次单向不一致才拒绝。</p>
+<div class="controls"><label><span>计划的独立配对数 <output id="nv"></output></span><input type="range" id="n" min="1" max="100" value="46"></label>
+<label>历史数据的纳入口径<select id="window"><option>共享下载，严格入窗</option><option>共享下载，按起点入窗</option><option>全部三轮</option></select></label></div>
+</section>
+<section id="lease" hidden>
+<h2>一秒前的通过，现在还算数吗？</h2>
+<p class="muted">在 A 签发时，最早 10 秒后越界。A 必发，截止时先撤销，所有时长取整秒。切换情形下 B 一经签发即可越界。</p>
+<div class="controls"><label><span>观测年龄上限 <output id="av"></output></span><input type="range" id="age" min="0" max="10" value="1"></label>
+<label>签发前的状态演化<select id="model"><option>全程使用同一安全预算</option><option>等待期冻结，签发后才计时</option><option>一秒内可能无声地切换到 B</option></select></label></div>
+</section>
+<div class="strip" aria-live="polite"><strong id="result"></strong><span id="readout"></span></div>
+<div class="figure" id="plot"></div>
+<p class="summary" id="explain"></p>
+<footer><span id="formula"></span><span>离线计算 · 数值为条件结果</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const show=(id,v)=>$(id).textContent=v;
+let chosen='pool';
+function chart(ys,first,lo,hi,label,format,selected,ref=null){
+ const x0=52,w=$('plot').clientWidth,h=247,top=22,bottom=200;
+ const x=i=>x0+(w-x0-19)*i/(ys.length-1), y=v=>bottom-(bottom-top)*(v-lo)/(hi-lo);
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ const el=(tag,attrs,text)=>{
+  const a=document.createElementNS(svg.namespaceURI,tag);
+  Object.entries(attrs).forEach(([k,v])=>a.setAttribute(k,v));
+  if(text!==undefined)a.textContent=text;
+  svg.appendChild(a);return a
+ };
+ svg.setAttribute('width','100%');svg.setAttribute('height',h);svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',label+'，'+$('result').textContent+'，'+$('readout').textContent);
+ const text=(xx,yy,s,align='middle',color='currentColor')=>el('text',{x:xx,y:yy,'text-anchor':align,fill:color},s);
+ const line=(x1,y1,x2,y2,c='var(--fine)',d='')=>el('line',{x1,y1,x2,y2,stroke:c,'stroke-dasharray':d});
+ for(let i=0;i<=4;i++){
+  const v=lo+i*(hi-lo)/4;
+  text(x0-7,y(v)+4,format(v),'end'); line(x0,y(v),w-16,y(v));
+ }
+ if(ref!==null){
+  line(x0,y(ref),w-16,y(ref),'var(--b)','5 4');
+  text(w-15,y(ref)-6,'80%','end','var(--b)')
+ }
+ const skip=Math.max(1,Math.ceil((ys.length-1)*33/(w-x0-22)));
+ const pts=ys.map((v,i)=>x(i)+','+y(v)).join(' ');
+ el('polyline',{points:pts,stroke:'var(--a)','stroke-width':2,fill:'none'});
+ ys.forEach((v,i)=>{
+  if((i%skip===0&&i<ys.length-skip)||i===ys.length-1)text(x(i),bottom+20,i+first);
+  const active=selected.includes(i+first);
+  if(active)line(x(i),bottom,x(i),y(v),'var(--b)','2 3');
+  if(ys.length<=25||active)el('circle',{cx:x(i),cy:y(v),r:active?5:2.6,fill:active?'var(--b)':'var(--a)'});
+ });
+ text((w+x0-16)/2,244,label);
+ $('plot').replaceChildren(svg)
+}
+function prob(n){
+ if(n<6)return 0;
+ let v=(5/6)**n,s=v;
+ for(let k=1;k<=5;k++){v*= (n-k+1)/(5*k);s+=v}
+ return 1-s
+}
+function update(){
+ const a=+$('age').value,n=+$('n').value,r=+$('r').value,b=+$('b').value/100;
+ const seq=(N,f)=>Array.from({length:N},(_,i)=>f(i+1));
+ if(chosen==='pool'){
+  show('rv',r+' 个');show('bv',b.toFixed(2)+' 秒');
+  const cost=m=>1-(1-1/m)**r+b*m;
+  const all=seq(128,cost),min=Math.min(...all);
+  const opts=seq(128,m=>m).filter(m=>Math.abs(cost(m)-min)<1e-10);
+  const ys=all.slice(0,Math.max(10,opts.at(-1)+3));
+  const first=all.findIndex((v,i)=>v<=all[i+1]+1e-12)+1;
+  show('result','全局最优 '+opts.join('、')+' 条');show('readout','最低成本 '+min.toFixed(4)+' 秒');
+  show('explain','若第一次不再改善就停，会选 '+first+' 条，成本 '+cost(first).toFixed(4)+' 秒。'+(opts.includes(first)?'这组参数下恰好命中最优。':'这次会漏掉更优解。')+' 已比较 1 到 128 条，再增加时仅线性代价就超过第一条的总成本。');
+  show('formula','J(m) = 1 − (1 − 1/m)ⁿ + Bm');
+  chart(ys,1,Math.floor((min-.01)*10)/10,Math.ceil((Math.max(...ys)+.01)*10)/10,'连接数 m · 纵轴为等效秒',v=>v.toFixed(2),opts)
+ }else if(chosen==='power'){
+  show('nv',n+' 对');show('result','功效 '+(100*prob(n)).toFixed(2)+'%');show('readout','首次达到 80% 需要 46 对');
+  const hist=['12 对，2 比 0，双侧 p＝0.50','14 对，2 比 1，双侧 p＝1.00','64 对，3 比 1，双侧 p＝0.625'];
+  show('explain','历史口径下有 '+hist[$('window').selectedIndex]+'。上图计算计划实验检出给定差异的概率。切换历史样本不改变这组真实率假设。');
+  show('formula','功效 = P{Bin(n, 1/6) ≥ 6}');
+  chart(seq(100,prob),1,0,1,'独立配对数 n · 纵轴为检验功效',v=>v*100+'%',[n],.8)
+ }else{
+  const k=$('model').selectedIndex;
+  const bound=t=>[10-t,10,t>=1?0:10][k];
+  show('av',a+' 秒');show('result',bound(a)?'最长许可 '+bound(a)+' 秒':'无可行正期限');
+  show('readout','直接减年龄得到 '+(10-a)+' 秒');
+  show('explain',['危险时钟从采样开始，剩余时间随观测年龄一起减少。若再有撤销滞后，还需预留相应预算。','签发前状态完全冻结，距离从签发起算。直接扣减年龄在此模型里会过于保守。','延迟达到一秒，A 和 B 就可能产生同一条旧回执。A 要求签发，B 不允许任何正期限，必须先获取可以区分两者的新证据。'][k]);
+  show('formula','最早违规时间决定上界');
+  chart(seq(11,m=>bound(m-1)),0,0,10,'年龄上限（秒）· 纵轴为期限上界（秒）',v=>String(v),[a])
+ }
+}
+document.querySelectorAll('button[data-key]').forEach(btn=>btn.addEventListener('click',()=>{
+ chosen=btn.dataset.key;document.querySelectorAll('button[data-key]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==chosen);update()
+}));
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',update));
+window.addEventListener('resize',update);update()
+</script>
+</html>

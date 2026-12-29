@@ -1,0 +1,899 @@
+{
+  "seed": 20261229,
+  "blocks": 24,
+  "hold_ms": 80,
+  "paramiko": "4.0.0",
+  "design": "socketpair, prewarmed, one discarded warmup block",
+  "summary": {
+    "shared-control": {
+      "send_us": 192.0,
+      "receive_us": 261.0,
+      "gate_us": 33.0,
+      "early": 0
+    },
+    "shared-hold": {
+      "send_us": 80921.5,
+      "receive_us": 80992.5,
+      "gate_us": 80406.0,
+      "early": 0
+    },
+    "split-control": {
+      "send_us": 91.5,
+      "receive_us": 227.5,
+      "gate_us": 56.0,
+      "early": 0
+    },
+    "split-hold": {
+      "send_us": 102.5,
+      "receive_us": 179.5,
+      "gate_us": 80242.0,
+      "early": 24
+    }
+  },
+  "rows": [
+    {
+      "block": 1,
+      "order": 0,
+      "mode": "split-control",
+      "send_us": 45,
+      "receive_us": 210,
+      "gate_us": 53,
+      "received_before_release": false
+    },
+    {
+      "block": 1,
+      "order": 1,
+      "mode": "shared-hold",
+      "send_us": 81009,
+      "receive_us": 81121,
+      "gate_us": 80504,
+      "received_before_release": false
+    },
+    {
+      "block": 1,
+      "order": 2,
+      "mode": "shared-control",
+      "send_us": 229,
+      "receive_us": 238,
+      "gate_us": 37,
+      "received_before_release": false
+    },
+    {
+      "block": 1,
+      "order": 3,
+      "mode": "split-hold",
+      "send_us": 99,
+      "receive_us": 238,
+      "gate_us": 80164,
+      "received_before_release": true
+    },
+    {
+      "block": 2,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 132,
+      "receive_us": 247,
+      "gate_us": 80125,
+      "received_before_release": true
+    },
+    {
+      "block": 2,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 79,
+      "receive_us": 289,
+      "gate_us": 43,
+      "received_before_release": false
+    },
+    {
+      "block": 2,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 81060,
+      "receive_us": 81284,
+      "gate_us": 80530,
+      "received_before_release": false
+    },
+    {
+      "block": 2,
+      "order": 3,
+      "mode": "shared-control",
+      "send_us": 142,
+      "receive_us": 250,
+      "gate_us": 23,
+      "received_before_release": false
+    },
+    {
+      "block": 3,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 126,
+      "receive_us": 228,
+      "gate_us": 80241,
+      "received_before_release": true
+    },
+    {
+      "block": 3,
+      "order": 1,
+      "mode": "shared-control",
+      "send_us": 191,
+      "receive_us": 195,
+      "gate_us": 28,
+      "received_before_release": false
+    },
+    {
+      "block": 3,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 81433,
+      "receive_us": 81442,
+      "gate_us": 80796,
+      "received_before_release": false
+    },
+    {
+      "block": 3,
+      "order": 3,
+      "mode": "split-control",
+      "send_us": 71,
+      "receive_us": 159,
+      "gate_us": 57,
+      "received_before_release": false
+    },
+    {
+      "block": 4,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 100,
+      "receive_us": 195,
+      "gate_us": 80681,
+      "received_before_release": true
+    },
+    {
+      "block": 4,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 114,
+      "receive_us": 230,
+      "gate_us": 67,
+      "received_before_release": false
+    },
+    {
+      "block": 4,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 80946,
+      "receive_us": 80954,
+      "gate_us": 80372,
+      "received_before_release": false
+    },
+    {
+      "block": 4,
+      "order": 3,
+      "mode": "shared-control",
+      "send_us": 248,
+      "receive_us": 314,
+      "gate_us": 34,
+      "received_before_release": false
+    },
+    {
+      "block": 5,
+      "order": 0,
+      "mode": "split-control",
+      "send_us": 89,
+      "receive_us": 161,
+      "gate_us": 51,
+      "received_before_release": false
+    },
+    {
+      "block": 5,
+      "order": 1,
+      "mode": "shared-control",
+      "send_us": 132,
+      "receive_us": 224,
+      "gate_us": 33,
+      "received_before_release": false
+    },
+    {
+      "block": 5,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 81150,
+      "receive_us": 81161,
+      "gate_us": 80533,
+      "received_before_release": false
+    },
+    {
+      "block": 5,
+      "order": 3,
+      "mode": "split-hold",
+      "send_us": 157,
+      "receive_us": 164,
+      "gate_us": 80110,
+      "received_before_release": true
+    },
+    {
+      "block": 6,
+      "order": 0,
+      "mode": "shared-control",
+      "send_us": 243,
+      "receive_us": 322,
+      "gate_us": 48,
+      "received_before_release": false
+    },
+    {
+      "block": 6,
+      "order": 1,
+      "mode": "shared-hold",
+      "send_us": 81033,
+      "receive_us": 81041,
+      "gate_us": 80563,
+      "received_before_release": false
+    },
+    {
+      "block": 6,
+      "order": 2,
+      "mode": "split-control",
+      "send_us": 182,
+      "receive_us": 291,
+      "gate_us": 190,
+      "received_before_release": false
+    },
+    {
+      "block": 6,
+      "order": 3,
+      "mode": "split-hold",
+      "send_us": 85,
+      "receive_us": 143,
+      "gate_us": 80589,
+      "received_before_release": true
+    },
+    {
+      "block": 7,
+      "order": 0,
+      "mode": "split-control",
+      "send_us": 123,
+      "receive_us": 278,
+      "gate_us": 77,
+      "received_before_release": false
+    },
+    {
+      "block": 7,
+      "order": 1,
+      "mode": "split-hold",
+      "send_us": 62,
+      "receive_us": 127,
+      "gate_us": 80603,
+      "received_before_release": true
+    },
+    {
+      "block": 7,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 80887,
+      "receive_us": 80971,
+      "gate_us": 80343,
+      "received_before_release": false
+    },
+    {
+      "block": 7,
+      "order": 3,
+      "mode": "shared-control",
+      "send_us": 225,
+      "receive_us": 283,
+      "gate_us": 40,
+      "received_before_release": false
+    },
+    {
+      "block": 8,
+      "order": 0,
+      "mode": "shared-control",
+      "send_us": 179,
+      "receive_us": 240,
+      "gate_us": 31,
+      "received_before_release": false
+    },
+    {
+      "block": 8,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 89,
+      "receive_us": 213,
+      "gate_us": 52,
+      "received_before_release": false
+    },
+    {
+      "block": 8,
+      "order": 2,
+      "mode": "split-hold",
+      "send_us": 48,
+      "receive_us": 95,
+      "gate_us": 80383,
+      "received_before_release": true
+    },
+    {
+      "block": 8,
+      "order": 3,
+      "mode": "shared-hold",
+      "send_us": 80547,
+      "receive_us": 80622,
+      "gate_us": 80222,
+      "received_before_release": false
+    },
+    {
+      "block": 9,
+      "order": 0,
+      "mode": "shared-control",
+      "send_us": 142,
+      "receive_us": 233,
+      "gate_us": 34,
+      "received_before_release": false
+    },
+    {
+      "block": 9,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 87,
+      "receive_us": 187,
+      "gate_us": 49,
+      "received_before_release": false
+    },
+    {
+      "block": 9,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 80477,
+      "receive_us": 80562,
+      "gate_us": 80087,
+      "received_before_release": false
+    },
+    {
+      "block": 9,
+      "order": 3,
+      "mode": "split-hold",
+      "send_us": 130,
+      "receive_us": 214,
+      "gate_us": 80358,
+      "received_before_release": true
+    },
+    {
+      "block": 10,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 111,
+      "receive_us": 211,
+      "gate_us": 80118,
+      "received_before_release": true
+    },
+    {
+      "block": 10,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 98,
+      "receive_us": 188,
+      "gate_us": 57,
+      "received_before_release": false
+    },
+    {
+      "block": 10,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 80802,
+      "receive_us": 80876,
+      "gate_us": 80339,
+      "received_before_release": false
+    },
+    {
+      "block": 10,
+      "order": 3,
+      "mode": "shared-control",
+      "send_us": 164,
+      "receive_us": 239,
+      "gate_us": 40,
+      "received_before_release": false
+    },
+    {
+      "block": 11,
+      "order": 0,
+      "mode": "shared-hold",
+      "send_us": 81104,
+      "receive_us": 81269,
+      "gate_us": 80672,
+      "received_before_release": false
+    },
+    {
+      "block": 11,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 46,
+      "receive_us": 121,
+      "gate_us": 40,
+      "received_before_release": false
+    },
+    {
+      "block": 11,
+      "order": 2,
+      "mode": "split-hold",
+      "send_us": 42,
+      "receive_us": 84,
+      "gate_us": 80168,
+      "received_before_release": true
+    },
+    {
+      "block": 11,
+      "order": 3,
+      "mode": "shared-control",
+      "send_us": 177,
+      "receive_us": 314,
+      "gate_us": 28,
+      "received_before_release": false
+    },
+    {
+      "block": 12,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 127,
+      "receive_us": 222,
+      "gate_us": 80198,
+      "received_before_release": true
+    },
+    {
+      "block": 12,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 183,
+      "receive_us": 188,
+      "gate_us": 53,
+      "received_before_release": false
+    },
+    {
+      "block": 12,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 80637,
+      "receive_us": 80690,
+      "gate_us": 80260,
+      "received_before_release": false
+    },
+    {
+      "block": 12,
+      "order": 3,
+      "mode": "shared-control",
+      "send_us": 98,
+      "receive_us": 157,
+      "gate_us": 21,
+      "received_before_release": false
+    },
+    {
+      "block": 13,
+      "order": 0,
+      "mode": "shared-control",
+      "send_us": 95,
+      "receive_us": 156,
+      "gate_us": 29,
+      "received_before_release": false
+    },
+    {
+      "block": 13,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 60,
+      "receive_us": 181,
+      "gate_us": 35,
+      "received_before_release": false
+    },
+    {
+      "block": 13,
+      "order": 2,
+      "mode": "split-hold",
+      "send_us": 29,
+      "receive_us": 63,
+      "gate_us": 80539,
+      "received_before_release": true
+    },
+    {
+      "block": 13,
+      "order": 3,
+      "mode": "shared-hold",
+      "send_us": 80448,
+      "receive_us": 80617,
+      "gate_us": 80078,
+      "received_before_release": false
+    },
+    {
+      "block": 14,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 108,
+      "receive_us": 191,
+      "gate_us": 80540,
+      "received_before_release": true
+    },
+    {
+      "block": 14,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 241,
+      "receive_us": 244,
+      "gate_us": 67,
+      "received_before_release": false
+    },
+    {
+      "block": 14,
+      "order": 2,
+      "mode": "shared-control",
+      "send_us": 266,
+      "receive_us": 272,
+      "gate_us": 32,
+      "received_before_release": false
+    },
+    {
+      "block": 14,
+      "order": 3,
+      "mode": "shared-hold",
+      "send_us": 81081,
+      "receive_us": 81149,
+      "gate_us": 80600,
+      "received_before_release": false
+    },
+    {
+      "block": 15,
+      "order": 0,
+      "mode": "shared-hold",
+      "send_us": 80559,
+      "receive_us": 80665,
+      "gate_us": 80082,
+      "received_before_release": false
+    },
+    {
+      "block": 15,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 93,
+      "receive_us": 247,
+      "gate_us": 63,
+      "received_before_release": false
+    },
+    {
+      "block": 15,
+      "order": 2,
+      "mode": "shared-control",
+      "send_us": 284,
+      "receive_us": 351,
+      "gate_us": 82,
+      "received_before_release": false
+    },
+    {
+      "block": 15,
+      "order": 3,
+      "mode": "split-hold",
+      "send_us": 128,
+      "receive_us": 132,
+      "gate_us": 80123,
+      "received_before_release": true
+    },
+    {
+      "block": 16,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 89,
+      "receive_us": 174,
+      "gate_us": 80513,
+      "received_before_release": true
+    },
+    {
+      "block": 16,
+      "order": 1,
+      "mode": "split-control",
+      "send_us": 218,
+      "receive_us": 222,
+      "gate_us": 48,
+      "received_before_release": false
+    },
+    {
+      "block": 16,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 81053,
+      "receive_us": 81226,
+      "gate_us": 80527,
+      "received_before_release": false
+    },
+    {
+      "block": 16,
+      "order": 3,
+      "mode": "shared-control",
+      "send_us": 195,
+      "receive_us": 308,
+      "gate_us": 23,
+      "received_before_release": false
+    },
+    {
+      "block": 17,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 104,
+      "receive_us": 206,
+      "gate_us": 80243,
+      "received_before_release": true
+    },
+    {
+      "block": 17,
+      "order": 1,
+      "mode": "shared-control",
+      "send_us": 262,
+      "receive_us": 339,
+      "gate_us": 37,
+      "received_before_release": false
+    },
+    {
+      "block": 17,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 80932,
+      "receive_us": 81028,
+      "gate_us": 80388,
+      "received_before_release": false
+    },
+    {
+      "block": 17,
+      "order": 3,
+      "mode": "split-control",
+      "send_us": 100,
+      "receive_us": 298,
+      "gate_us": 84,
+      "received_before_release": false
+    },
+    {
+      "block": 18,
+      "order": 0,
+      "mode": "split-control",
+      "send_us": 85,
+      "receive_us": 304,
+      "gate_us": 53,
+      "received_before_release": false
+    },
+    {
+      "block": 18,
+      "order": 1,
+      "mode": "shared-hold",
+      "send_us": 80628,
+      "receive_us": 80808,
+      "gate_us": 80226,
+      "received_before_release": false
+    },
+    {
+      "block": 18,
+      "order": 2,
+      "mode": "split-hold",
+      "send_us": 112,
+      "receive_us": 192,
+      "gate_us": 80330,
+      "received_before_release": true
+    },
+    {
+      "block": 18,
+      "order": 3,
+      "mode": "shared-control",
+      "send_us": 193,
+      "receive_us": 314,
+      "gate_us": 69,
+      "received_before_release": false
+    },
+    {
+      "block": 19,
+      "order": 0,
+      "mode": "split-control",
+      "send_us": 110,
+      "receive_us": 233,
+      "gate_us": 65,
+      "received_before_release": false
+    },
+    {
+      "block": 19,
+      "order": 1,
+      "mode": "shared-control",
+      "send_us": 87,
+      "receive_us": 146,
+      "gate_us": 17,
+      "received_before_release": false
+    },
+    {
+      "block": 19,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 80814,
+      "receive_us": 80927,
+      "gate_us": 80325,
+      "received_before_release": false
+    },
+    {
+      "block": 19,
+      "order": 3,
+      "mode": "split-hold",
+      "send_us": 79,
+      "receive_us": 158,
+      "gate_us": 80118,
+      "received_before_release": true
+    },
+    {
+      "block": 20,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 122,
+      "receive_us": 185,
+      "gate_us": 80153,
+      "received_before_release": true
+    },
+    {
+      "block": 20,
+      "order": 1,
+      "mode": "shared-control",
+      "send_us": 376,
+      "receive_us": 497,
+      "gate_us": 63,
+      "received_before_release": false
+    },
+    {
+      "block": 20,
+      "order": 2,
+      "mode": "split-control",
+      "send_us": 86,
+      "receive_us": 175,
+      "gate_us": 65,
+      "received_before_release": false
+    },
+    {
+      "block": 20,
+      "order": 3,
+      "mode": "shared-hold",
+      "send_us": 81174,
+      "receive_us": 81186,
+      "gate_us": 80600,
+      "received_before_release": false
+    },
+    {
+      "block": 21,
+      "order": 0,
+      "mode": "shared-hold",
+      "send_us": 81000,
+      "receive_us": 81191,
+      "gate_us": 80542,
+      "received_before_release": false
+    },
+    {
+      "block": 21,
+      "order": 1,
+      "mode": "split-hold",
+      "send_us": 174,
+      "receive_us": 246,
+      "gate_us": 80244,
+      "received_before_release": true
+    },
+    {
+      "block": 21,
+      "order": 2,
+      "mode": "split-control",
+      "send_us": 176,
+      "receive_us": 343,
+      "gate_us": 98,
+      "received_before_release": false
+    },
+    {
+      "block": 21,
+      "order": 3,
+      "mode": "shared-control",
+      "send_us": 220,
+      "receive_us": 223,
+      "gate_us": 35,
+      "received_before_release": false
+    },
+    {
+      "block": 22,
+      "order": 0,
+      "mode": "shared-control",
+      "send_us": 104,
+      "receive_us": 172,
+      "gate_us": 25,
+      "received_before_release": false
+    },
+    {
+      "block": 22,
+      "order": 1,
+      "mode": "split-hold",
+      "send_us": 58,
+      "receive_us": 107,
+      "gate_us": 80362,
+      "received_before_release": true
+    },
+    {
+      "block": 22,
+      "order": 2,
+      "mode": "split-control",
+      "send_us": 127,
+      "receive_us": 300,
+      "gate_us": 80,
+      "received_before_release": false
+    },
+    {
+      "block": 22,
+      "order": 3,
+      "mode": "shared-hold",
+      "send_us": 80911,
+      "receive_us": 81014,
+      "gate_us": 80472,
+      "received_before_release": false
+    },
+    {
+      "block": 23,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 101,
+      "receive_us": 173,
+      "gate_us": 80159,
+      "received_before_release": true
+    },
+    {
+      "block": 23,
+      "order": 1,
+      "mode": "shared-control",
+      "send_us": 166,
+      "receive_us": 294,
+      "gate_us": 23,
+      "received_before_release": false
+    },
+    {
+      "block": 23,
+      "order": 2,
+      "mode": "split-control",
+      "send_us": 81,
+      "receive_us": 225,
+      "gate_us": 53,
+      "received_before_release": false
+    },
+    {
+      "block": 23,
+      "order": 3,
+      "mode": "shared-hold",
+      "send_us": 80677,
+      "receive_us": 80811,
+      "gate_us": 80424,
+      "received_before_release": false
+    },
+    {
+      "block": 24,
+      "order": 0,
+      "mode": "split-hold",
+      "send_us": 91,
+      "receive_us": 156,
+      "gate_us": 80095,
+      "received_before_release": true
+    },
+    {
+      "block": 24,
+      "order": 1,
+      "mode": "shared-control",
+      "send_us": 257,
+      "receive_us": 333,
+      "gate_us": 33,
+      "received_before_release": false
+    },
+    {
+      "block": 24,
+      "order": 2,
+      "mode": "shared-hold",
+      "send_us": 80839,
+      "receive_us": 80849,
+      "gate_us": 80366,
+      "received_before_release": false
+    },
+    {
+      "block": 24,
+      "order": 3,
+      "mode": "split-control",
+      "send_us": 90,
+      "receive_us": 232,
+      "gate_us": 55,
+      "received_before_release": false
+    }
+  ]
+}

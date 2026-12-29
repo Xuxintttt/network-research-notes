@@ -1,0 +1,32 @@
+{
+  "runs": [
+    {
+      "run": "6e60c77930",
+      "checks": 155,
+      "counterexamples": 1,
+      "matrixMs": 4726,
+      "uniquePeerMessages": 45,
+      "acceptedCombinations": [
+        "11111111111"
+      ],
+      "streamFamilies": [
+        4,
+        6
+      ]
+    },
+    {
+      "run": "a32b1b2d7f",
+      "checks": 155,
+      "counterexamples": 1,
+      "matrixMs": 4673,
+      "uniquePeerMessages": 45,
+      "acceptedCombinations": [
+        "11111111111"
+      ],
+      "streamFamilies": [
+        4,
+        6
+      ]
+    }
+  ]
+}

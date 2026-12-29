@@ -1,0 +1,26 @@
+=== RUN   TestDataLinksConcurrentUseAndRevocation
+--- PASS: TestDataLinksConcurrentUseAndRevocation (0.00s)
+=== RUN   TestDataLinkDenyFirst
+--- PASS: TestDataLinkDenyFirst (0.00s)
+=== RUN   TestDataLinkRevokedDuringOpen
+--- PASS: TestDataLinkRevokedDuringOpen (0.00s)
+=== RUN   TestDataTransportReplacement
+--- PASS: TestDataTransportReplacement (0.00s)
+=== RUN   TestDataLinksConcurrentUseAndRevocation
+--- PASS: TestDataLinksConcurrentUseAndRevocation (0.00s)
+=== RUN   TestDataLinkDenyFirst
+--- PASS: TestDataLinkDenyFirst (0.00s)
+=== RUN   TestDataLinkRevokedDuringOpen
+--- PASS: TestDataLinkRevokedDuringOpen (0.00s)
+=== RUN   TestDataTransportReplacement
+--- PASS: TestDataTransportReplacement (0.00s)
+=== RUN   TestDataLinksConcurrentUseAndRevocation
+--- PASS: TestDataLinksConcurrentUseAndRevocation (0.00s)
+=== RUN   TestDataLinkDenyFirst
+--- PASS: TestDataLinkDenyFirst (0.00s)
+=== RUN   TestDataLinkRevokedDuringOpen
+--- PASS: TestDataLinkRevokedDuringOpen (0.00s)
+=== RUN   TestDataTransportReplacement
+--- PASS: TestDataTransportReplacement (0.00s)
+PASS
+ok  	mini.gateway/guard	0.091s

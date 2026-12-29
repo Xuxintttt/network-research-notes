@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Claude-Cage-custom",
+    "sha": "9aa3fb98b2cef8125339c9d21822296be8992683"
+  },
+  {
+    "name": "Claude-Cage-Workbench",
+    "sha": "1904b699014ee59af81fabc9d58e748baa5612be"
+  },
+  {
+    "name": "Claude-CPP-Desktop",
+    "sha": "126c9bb010f0808fca80b4a09bf0898607dea19e"
+  },
+  {
+    "name": "duskrain-networkfix",
+    "sha": "e34a4768d1331a35f7c89c069e3d891ee17c3dcf"
+  },
+  {
+    "name": "MiniGate-Dual-Host",
+    "sha": "764959ab1a932a2ede79835cde311f760d1cc941"
+  },
+  {
+    "name": "MiniGate-Solo",
+    "sha": "3fe7bc1ea6ae50217a8342c297b821d56f67bbd0"
+  },
+  {
+    "name": "MiniGate-Solo-Desktop",
+    "sha": "5d1b0c26bac30c76441317ea66616b0725b0bf95"
+  },
+  {
+    "name": "MiniGate-Solo-Windows",
+    "sha": "29bf4a277f4fdac42439b67dd6ab76d8946d5d93"
+  },
+  {
+    "name": "network-isolation-leases",
+    "sha": "cc7486de0d90146644ba3fb3351bf5fb7418509f"
+  },
+  {
+    "name": "ssh-multiplexing-study",
+    "sha": "ba6706e5f4c2c0e01046895fa690694ae9d7e5fe"
+  },
+  {
+    "name": "VNC-CPP-Assist",
+    "sha": "9d8b0c187e7a60f0248d7df43e304c651f99a323"
+  }
+]
